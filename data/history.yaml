@@ -1,3 +1,9 @@
+- date: '2026-12-09'
+  added: '2026-12-09'
+  type: update
+  description: "Re-benchmarked the updated code of ML-KEM, NTRU+, NTRU Prime, SMAUG-T and FN-DSA on AWS c8i.4xlarge. ML-KEM (mlkem-native v2.1.0, AVX-512 Keccak) is 9 to 19% faster; NTRU+ (main branch) 2 to 8% faster; NTRU Prime (libntruprime 20260717) is unchanged within noise. SMAUG-T is 2 to 3.6 times slower than before (SMAUG-T256 decapsulation 19.1 to 53.3 µs) because the KpqC final code is portable C, while the earlier figures were for AVX2 code of the pre-final algorithm. FN-DSA verification is 12 to 15% faster (FN-DSA-1024 31.3 to 26.7 µs) and signing 3 to 4% slower with the putative draft encodings."
+  schemes: [ML-KEM, NTRU+, NTRU Prime, SMAUG-T, Falcon]
+
 - date: '2026-11-28'
   added: '2026-12-09'
   type: attack
@@ -11,6 +17,12 @@
   description: "Lynxer code reads its sampled linear layers with the wrong row stride, so they lose rank; Lynxer-160 key recovery costs about 2^141.5, above the 128-bit target, and no attack below target is known for the 256- and 384-bit sets (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
   schemes: [Lynxer]
   programmes: [china-ngcc]
+
+- date: '2026-11-25'
+  added: '2026-12-09'
+  type: update
+  description: "ML-KEM: our benchmark code moves from mlkem-native v2.0.0 to <a href=\"https://github.com/pq-code-package/mlkem-native/blob/v2.1.0/RELEASE.md\">v2.1.0</a>, which adds an AVX-512 Keccak backend and stops decapsulation from writing the implicit-rejection key into the caller's shared-secret buffer (<a href=\"https://github.com/pq-code-package/mlkem-native/issues/1909\">issue 1909</a>). Sizes and outputs are unchanged and upstream's known-answer tests pass. We build for the benchmark machine's CPU, so on AVX-512 hardware the timings use the new backend."
+  schemes: [ML-KEM]
 
 - date: '2026-11-23'
   added: '2026-12-09'
@@ -271,6 +283,12 @@
   schemes: [SQIsign2D2]
   programmes: [china-ngcc]
 
+- date: '2026-09-21'
+  added: '2026-12-09'
+  type: update
+  description: "Falcon/FN-DSA: our floating-point benchmark code moves to <a href=\"https://github.com/pornin/c-fn-dsa/commit/1b858880dcac091b5e5f84f0e4d8617c35ba1392\">c-fn-dsa 1b85888</a>, which follows Thomas Pornin's putative FN-DSA draft encodings (<a href=\"https://github.com/pornin/c-fn-dsa/commit/bab31dd5086ff20f1402be9f4d55d2b6470b96f1\">bab31dd</a>): little-endian encodings, public key in NTT form, a 64-byte message representative that hashes the public key, and no SHAKE256x4. NIST has not published a FIPS 206 draft, so these encodings are Pornin's best guess. Public-key and signature sizes are unchanged; keys and signatures differ from the previous code and use the same encodings as the fixed-point version. Upstream's tests pass."
+  schemes: [Falcon]
+
 - date: '2026-09-04'
   added: '2026-11-10'
   type: update
@@ -373,11 +391,23 @@
   description: "Improved algorithm for the supersingular isogeny problem (<a href=\"https://eprint.iacr.org/2026/1486\">ePrint 2026/1486</a>) achieves time/memory p^{1/3+o(1)}, down from the previous best p^{1/2}. Relies on an unproven heuristic smoothness assumption and has a superpolynomial overhead plus high memory cost; concrete impact on SQIsign's parameters not yet clarified. Flagged as warning."
   schemes: [SQIsign]
 
+- date: '2026-07-17'
+  added: '2026-12-09'
+  type: update
+  description: "NTRU Prime: our benchmark code moves from libntruprime 20241021 to <a href=\"https://libntruprime.cr.yp.to/download.html\">20260717</a>. The KEM code is unchanged; the release ports the inversion and multiplication cores to stricter C and updates the compiler options and build script. With the same random input both releases give byte-identical keys, ciphertexts and shared secrets for all six sets."
+  schemes: [NTRU Prime]
+
 - date: '2026-07-13'
   added: '2026-11-12'
   type: update
   description: "LESS v2.1 (code release <a href=\"https://github.com/less-sig/LESS/releases/tag/v2.1.1\">v2.1.1</a>) implements the optimised canonical forms of Beckwith, Esser, Persichetti, Santini and Zweydinger (<a href=\"https://eprint.iacr.org/2025/1424\">ePrint 2025/1424</a>, TCHES 2025). The parameter sets and sizes are those of the round-2 specification v2.0; signatures differ, so the known-answer tests changed. There is no new specification document. We build its AVX2 implementation and keep our timings of the round-2 code for v2.0. On AWS c8i.4xlarge, v2.1 signs 22% to 35% faster and verifies 23% to 42% faster than v2.0 (LESS-252-192: signing 61.6 to 40.1 ms, verification 58.4 to 33.9 ms)."
   schemes: [LESS]
+
+- date: '2026-07-10'
+  added: '2026-12-09'
+  type: update
+  description: "NTRU+: the final specification of 2026-07-10 (<a href=\"https://data.ntruplus.org/NTRU+_20260710.pdf\">PDF</a>) adds the rule that encapsulation and decapsulation reject non-canonical encodings (note on p. 42). Parameters and sizes are unchanged. Our benchmark code moves from the KpqC-Final branch to the designers' main branch (<a href=\"https://github.com/ntruplus/ntruplus/commit/0c648674f33c962bd067db0715cf2111f37916ea\">0c64867</a>), which adds the canonical-encoding check (<a href=\"https://github.com/ntruplus/ntruplus/commit/e12445a3c837c90e5c08254da6358c5c6f4c2b99\">e12445a</a>) and AVX2 assembly optimisations; its known-answer tests match the KpqC final code."
+  schemes: [NTRU+]
 
 - date: '2026-07-02'
   added: '2026-07-02'
@@ -465,6 +495,12 @@
   added: '2026-05-07'
   type: update
   description: Website rewritten with SvelteKit, Tailwind CSS v4, and a new round selector, filter panel, and scatter plot.
+
+- date: '2026-04-30'
+  added: '2026-12-09'
+  type: update
+  description: "SMAUG-T: our benchmark code moves to the KpqC final implementation, CryptoLab's <a href=\"https://github.com/CryptoLabInc/SMAUG-T\">SMAUG-T v1.2.0</a>, which the <a href=\"https://kpqc.cryptolab.co.kr/smaug-t\">KpqC page</a> recommends over 1.1.1. The earlier benchmark used the deprecated <a href=\"https://github.com/hmchoe0528/SMAUG-T_public\">SMAUG-T_public</a> code, which implements the pre-final (v4.0) algorithm. Sizes are unchanged and upstream's known-answer tests pass for all four sets, TiMER included. v1.2.0 has only a portable C reference implementation, so its timings are not comparable with the AVX2 code of the other KEMs."
+  schemes: [SMAUG-T]
 
 - date: '2026-02-04'
   added: '2026-11-10'

@@ -1,0 +1,51 @@
+# pq-kems benchmark results
+# date:         2026-12-09T10:20:44Z
+# host:         ip-172-31-5-212
+# commit:       6baecd560037db4877dfd02cde1932780b7ae2bf
+# instance_type: c8i.4xlarge
+# os:           Ubuntu 26.04.1 LTS
+# kernel:       7.0.0-1021-aws
+# cpu:          Intel(R) Xeon(R) 6975P-C
+# cores:        16 (threads/core: 2)
+# max_freq_mhz: unknown (cur: unknown MHz)
+# governor:     unknown
+# turbo:        unknown
+# flags:        fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+#
+# compiler:     cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+# openssl:      OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+# sources:
+#   schemes/bat/ref: https://github.com/pornin/BAT@8280af7c9d4d5cdd9a70914f72a5f0ad774c7b8d
+#   schemes/frodo/ref: https://github.com/Microsoft/PQCrypto-LWEKE@7a4e7219d06305e16aef734213001cd8fefbcc14
+#   schemes/hqc/ref: https://gitlab.com/pqc-hqc/hqc.git@06567ccbad10580d78dd7863b15d23f41076d57f
+#   schemes/mike/ref: https://github.com/tensor-mike/mike_c.git@6057473e460165cc8721c05dc3fbbb73a009d147
+#   schemes/mlkem/ref: https://github.com/pq-code-package/mlkem-native.git@4d69d6b0358e678e3a694ea1bb8404a41770f68e
+#   schemes/ntru/ref: https://github.com/jschanck/ntru@6d96ed3746000b6497392a425712fe483988fc80
+#   schemes/ntruplus/ref: https://github.com/ntruplus/ntruplus.git@0c648674f33c962bd067db0715cf2111f37916ea
+#   schemes/saber/ref: https://github.com/KULeuven-COSIC/SABER@f7f39e4db2f3e22a21e1dd635e0601caae2b4510
+#   schemes/smaugt/ref: https://github.com/CryptoLabInc/SMAUG-T.git@ae7197960f5097c96e3218013f5c28d33dc271d1
+#   schemes/mceliece: https://lib.mceliece.org/libmceliece-20260622.tar.gz
+#   schemes/ngcc: https://www.niccs.org.cn/niccs/Proposal/Public-Key%20Cryptographic%20Algorithms/Round%201%20candidates/
+#   schemes/ntruprime: https://libntruprime.cr.yp.to/libntruprime-20260717.tar.gz
+# filter:       sntrup1277 sntrup1013 sntrup953 sntrup857 sntrup761 sntrup653 SMAUG-T256 ML-KEM-1024 SMAUG-T192 NTRU+1152 ML-KEM-768 NTRU+864 SMAUG-T128 TiMER NTRU+768 ML-KEM-512
+#
+# cyclecounter: rdpmc CPU_CYCLES (real core cycles, user-space)
+scheme                       iters    keygen (cyc)  keygen (us)    encaps (cyc)  encaps (us)    decaps (cyc)  decaps (us)      ok
+------                       -----    ------------  -----------    ------------  -----------    ------------  -----------      --
+ML-KEM-512                    1000           16667         5.4           19536         6.1           24989         7.5     yes
+ML-KEM-768                    1000           26933         8.0           29474         8.7           38044        10.9     yes
+ML-KEM-1024                   1000           36452        10.4           40560        11.5           51603        14.3     yes
+sntrup653                     1000          501913       134.2           49906        14.3           57755        16.4     yes
+sntrup761                     1000          653524       174.0           55508        15.8           61235        17.3     yes
+sntrup857                     1000          793036       217.4           65915        19.0           77204        22.1     yes
+sntrup953                     1000          989003       262.2           71272        19.9           81958        22.8     yes
+sntrup1013                    1000         1171893       310.9           74737        20.8           84578        23.4     yes
+sntrup1277                    1000         1672952       445.4           96055        26.4           99649        27.4     yes
+NTRU+768                      1000           21964         7.2           28977         9.0           19775         6.1     yes
+NTRU+864                      1000           23527         7.6           33121        10.1           23080         7.0     yes
+NTRU+1152                     1000           33298        10.8           43830        13.0           30815         9.0     yes
+SMAUG-T128                    1000           58378        17.0           49446        14.4           71471        19.9     yes
+SMAUG-T192                    1000          111490        32.0          104727        30.0          124092        34.8     yes
+SMAUG-T256                    1000          177539        50.1          176503        50.4          192445        53.3     yes
+TiMER                         1000           58482        17.0           51057        14.9           74144        20.6     yes
+
