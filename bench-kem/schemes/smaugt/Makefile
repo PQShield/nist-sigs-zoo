@@ -1,32 +1,22 @@
 include ../../../bench-common/flags.mk
 CC     ?= cc
 BUILD   = build
-REF     = ref/optimized_implementation/kem
 
-CFLAGS := -Wall -Wextra -mavx2 -mbmi2 -mpopcnt $(BENCH_CFLAGS) -fPIC
-INC    := -I$(REF)/include -I$(REF)/include/keccak -I$(REF)/include/mul
+# CryptoLabInc/SMAUG-T v1.2.0 (the KpqC final code) ships its sources only as
+# SMAUG-T.zip in the repository. Unpack it under build/ and compile the portable
+# C reference implementation (the release has no AVX2 code), one .so per mode.
+ZIP     = ref/SMAUG-T.zip
+SRC     = $(BUILD)/src/SMAUG-T-1.2.0/reference_implementation
+UNPACKED = $(BUILD)/src/.unpacked
 
-MODES = 1 3 5
+CFLAGS := -Wall -Wextra $(BENCH_CFLAGS) -fPIC
+
 SETS  = smaugt1 smaugt3 smaugt5 timer
 SHIM_FILES := $(addsuffix _shim.c, $(SETS))
 
-SRCS      := $(addprefix $(REF)/src/, dg.c pack.c poly.c key.c ciphertext.c \
-             hwt.c kem.c io.c indcpa.c hash.c verify.c cbd.c)
-SRCS_RNG  := $(REF)/src/randombytes.c
-SRCS_FIPS202 := $(addprefix $(REF)/src/, keccak/KeccakP-1600-times4-SIMD256.c \
-             keccak/KeccakP-1600-AVX2.S fips202x4.c fips202.c)
-SRCS_NTT  := $(addprefix $(REF)/src/mul/, basemul.S consts7681.c consts10753.c \
-             invntt.S ntt.S ntt.c)
-
-# TiMER: same file layout in its own tree (additional_implementation, AVX2).
-TREF  := ref/additional_implementation/TiMER_optimized_implementation/kem
-TINC  := -I$(TREF)/include -I$(TREF)/include/keccak -I$(TREF)/include/mul
-TSRCS := $(addprefix $(TREF)/src/, dg.c pack.c poly.c key.c ciphertext.c \
-         hwt.c kem.c io.c indcpa.c hash.c verify.c cbd.c randombytes.c \
-         keccak/KeccakP-1600-times4-SIMD256.c keccak/KeccakP-1600-AVX2.S \
-         fips202x4.c fips202.c) \
-         $(addprefix $(TREF)/src/mul/, basemul.S consts7681.c consts10753.c \
-         invntt.S ntt.S ntt.c)
+SRC_NAMES = cbd.c ciphertext.c dg.c hash.c hwt.c indcpa.c kem.c key.c pack.c \
+            packring.c poly.c toomcook.c verify.c randombytes.c fips202.c
+SRCS = $(addprefix $(SRC)/src/, $(SRC_NAMES))
 
 .PHONY: all clean
 all: $(SHIM_FILES) $(addprefix $(BUILD)/, $(addsuffix .so, $(SETS)))
@@ -34,22 +24,26 @@ all: $(SHIM_FILES) $(addprefix $(BUILD)/, $(addsuffix .so, $(SETS)))
 $(SHIM_FILES): shim_template.c params.tsv
 	python3 ../../gen_shims.py shim_template.c params.tsv .
 
-$(BUILD):
-	mkdir -p $@
+$(UNPACKED): $(ZIP)
+	rm -rf $(BUILD)/src
+	mkdir -p $(BUILD)/src
+	unzip -q $(ZIP) -x '__MACOSX/*' -d $(BUILD)/src
+	touch $@
 
-# combo: $(1)=scheme name (smaugt1)  $(2)=SMAUG_MODE value (1)
+# combo: $(1)=scheme name (smaugt1)  $(2)=upstream mode (SMAUGT_MODE1)
+# The namespace prefix gives each mode's API the symbols <scheme>_keypair etc.,
+# which the shim (params.tsv column ns) re-exports as crypto_kem_*.
 define combo
-$$(BUILD)/$(1).so: $(1)_shim.c $(SRCS) $(SRCS_RNG) $(SRCS_FIPS202) $(SRCS_NTT) ../../scheme.h | $$(BUILD)
-	$$(CC) $$(CFLAGS) -DSMAUG_MODE=$(2) $$(INC) \
-	    -shared -o $$@ $(1)_shim.c $(SRCS) $(SRCS_RNG) $(SRCS_FIPS202) $(SRCS_NTT)
+$$(BUILD)/$(1).so: $(1)_shim.c $(UNPACKED) ../../scheme.h
+	$$(CC) $$(CFLAGS) -DSMAUGT_CONFIG_MODE=$(2) \
+	    -DSMAUGT_CONFIG_NAMESPACE_PREFIX_MODE=$(1)_ -I$(SRC)/include \
+	    -shared -o $$@ $(1)_shim.c $(SRCS)
 endef
 
-$(eval $(call combo,smaugt1,1))
-$(eval $(call combo,smaugt3,3))
-$(eval $(call combo,smaugt5,5))
-
-$(BUILD)/timer.so: timer_shim.c $(TSRCS) ../../scheme.h | $(BUILD)
-	$(CC) $(CFLAGS) -DTiMER_MODE=1 $(TINC) -shared -o $@ timer_shim.c $(TSRCS)
+$(eval $(call combo,smaugt1,SMAUGT_MODE1))
+$(eval $(call combo,smaugt3,SMAUGT_MODE3))
+$(eval $(call combo,smaugt5,SMAUGT_MODE5))
+$(eval $(call combo,timer,SMAUGT_MODET))
 
 clean:
 	rm -rf $(BUILD)

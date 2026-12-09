@@ -63,7 +63,7 @@
 	url = https://github.com/ntruplus/ntruplus.git
 [submodule "bench-kem/schemes/smaugt/ref"]
 	path = bench-kem/schemes/smaugt/ref
-	url = https://github.com/hmchoe0528/SMAUG-T_public.git
+	url = https://github.com/CryptoLabInc/SMAUG-T.git
 	ignore = "dirty"
 [submodule "bench/schemes/sdith2/ref"]
 	path = bench/schemes/sdith2/ref
