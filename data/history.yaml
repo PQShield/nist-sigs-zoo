@@ -1,3 +1,10 @@
+- date: '2026-11-28'
+  added: '2026-12-09'
+  type: attack
+  description: "HAETAE: the Gaussian sampler's table holds interval masses where the rejection test needs point masses, so honest signatures leak the secret key. The authors recover full keys from about 2^40 signatures at level 2 and 2^42 at level 5 on code 1.1.2 and the KpqC round-2 code. Code 1.2.0, which we list, replaces the table; the authors did not attempt recovery on it (<a href=\"https://eprint.iacr.org/2026/3100\">Zhang, Jiang, Luo and Zhang</a>)."
+  schemes: [HAETAE]
+  programmes: [kpqc]
+
 - date: '2026-11-19'
   added: '2026-12-02'
   type: attack

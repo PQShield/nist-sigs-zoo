@@ -42,6 +42,7 @@ versions:
 - version: KS draft 260204 (code 1.1.2)
   date: '2026-02-04'
   status: KpqC selected
+  implementation: 'The sampler reads interval masses as point masses, so honest signatures leak the secret key: full recovery from about 2^40 signatures at level 2 and 2^42 at level 5, far below the 2^64 budget. Code 1.2.0 fixes it (<a href="https://eprint.iacr.org/2026/3100">Zhang, Jiang, Luo and Zhang</a>).'
   perf_source: submission document (Table 4, Intel Core i7-10700k, reference implementation)
   parametersets:
   - name: HAETAE-2
