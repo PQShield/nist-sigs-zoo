@@ -1350,8 +1350,10 @@
       - https://ngcc.dev/reports/kem-03.html
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/632RW5CKKAJXJ3GBZ7ZL6RE7CLCVYFGQ/
       - https://github.com/acprk/ngcc-round1-cryptanalysis/tree/e6b324cd411758ab5b18a08de999276bf260c9aa/bag-loong-spec-level
+      - https://eprint.iacr.org/2026/2994
   instances:
     - instance: BAG-Loong-128
+      broken: "The specification's own maximal-minors formula puts recovery at about 2^121 bit operations, below the 128-bit target (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-03.html#kem-03-6-the-specifications-maximal-minors-formula-gives-costs-below-all-four-targets\">Saarinen</a>)."
       ngcc_level: 128
       ref: "§3 parameter sets 'classical security levels of 128, 256, 384, 512' (PDF pp. 3, 8, Table 1)"
     - instance: BAG-Loong-256
@@ -1380,8 +1382,10 @@
     broken: "The specified rejection key hashes the re-encryption instead of the received ciphertext, so decapsulation queries recover the secret key: about 57,000 at BAG-Piglet-128, every set affected (<a href=\"https://ngcc.dev/reports/kem-04.html#kem-04-2-the-rejection-key-does-not-bind-the-received-ciphertext\">Saarinen</a>)."
     sources:
       - https://ngcc.dev/reports/kem-04.html
+      - https://eprint.iacr.org/2026/2994
   instances:
     - instance: bag_piglet_128
+      broken: "The specified rejection key hashes the re-encryption, so about 57,000 decapsulation queries recover the secret key (<a href=\"https://ngcc.dev/reports/kem-04.html#kem-04-2-the-rejection-key-does-not-bind-the-received-ciphertext\">Saarinen</a>). Maximal-minors key recovery costs about 2^118 bit operations, below the 128-bit target (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-04.html#kem-04-3-removing-one-error-block-puts-maximal-minors-key-recovery-below-the-bag-piglet-128-target\">Saarinen</a>)."
       ngcc_level: 128
       ref: "'128, 256, 384, 512 bits of security' (PDF pp. 3, 7-8, Table 1; BAG-Piglet-128)"
     - instance: bag_piglet_256
@@ -1432,14 +1436,18 @@
     implementation: "The submitted decapsulation ignores padding bits, so altered copies of a challenge ciphertext decapsulate to the same key, breaking IND-CCA security (<a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-4-ignored-padding-bits-make-ciphertexts-malleable-without-changing-the-key\">Saarinen</a>)."
     sources:
       - https://ngcc.dev/reports/kem-06.html
+      - https://eprint.iacr.org/2026/2994
   instances:
     - instance: BRA-128
+      broken: "Transposing the ideal code gives maximal-minors key recovery at about 2^116 bit operations at the specification's matrix exponent 2, below the 128-bit target (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-8-transposing-the-ideal-code-puts-maximal-minors-key-recovery-below-the-bra-targets\">Saarinen</a>)."
       ngcc_level: 128
       ref: "Table 2-3 (PDF p. 16; categories on p. 1)"
     - instance: BRA-256
+      broken: "Transposing the ideal code gives maximal-minors key recovery at about 2^167 bit operations, below the 256-bit target for every matrix exponent up to 3 (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-8-transposing-the-ideal-code-puts-maximal-minors-key-recovery-below-the-bra-targets\">Saarinen</a>)."
       ngcc_level: 256
       ref: "Table 2-3 (PDF p. 16)"
     - instance: BRA-512
+      broken: "Transposing the ideal code gives maximal-minors key recovery at about 2^322 bit operations, below the 512-bit target for every matrix exponent up to 3 (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-8-transposing-the-ideal-code-puts-maximal-minors-key-recovery-below-the-bra-targets\">Saarinen</a>)."
       ngcc_level: 512
       ref: "Table 2-3 (PDF p. 16)"
 
@@ -1773,9 +1781,11 @@
       omit: "Intermediate 192-bit set; not an NGCC target (spec §4 Table 4.1, PDF p. 18)"
       ref: "§4 Table 4.1 (PDF p. 18)"
     - instance: HEP-QC-5
+      implementation: "Keys and the first encapsulation in each process are reproducible (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-1-publicly-reproducible-secret-keys\">Saarinen</a>). Every seed expansion passes through a 208-bit XOF state, so key and shared-secret search cost about 2^208, below this set's target (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-6-every-seed-expansion-passes-through-a-208-bit-xof-state\">Saarinen</a>)."
       ngcc_level: 256
       ref: "§4 Table 4.1 (PDF p. 18)"
     - instance: HEP-QC-7
+      implementation: "Keys and the first encapsulation in each process are reproducible (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-1-publicly-reproducible-secret-keys\">Saarinen</a>). Every seed expansion passes through a 208-bit XOF state, so key and shared-secret search cost about 2^208, below this set's target (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-6-every-seed-expansion-passes-through-a-208-bit-xof-state\">Saarinen</a>)."
       broken: "Key generation has at most 2^256 possible seeds, below the 512-bit target (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-2-hep-qc-7-has-at-most-256-bits-of-key-generation-support\">Saarinen</a>)."
       ngcc_level: 512
       ref: "§4 Table 4.1 (PDF p. 18)"
@@ -1794,6 +1804,7 @@
     sources:
       - https://ngcc.dev/reports/kem-18.html
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/VBOUFRS2CDGNLPEAR4ZBKZM4U5YHBTZY/
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3NE2MGXI6LLZEDV4R75OG7M4VGZNWBBL/
   instances:
     - instance: Loong128
       broken: "Public consistency equations recover shared secrets with practical lattice reduction (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/VBOUFRS2CDGNLPEAR4ZBKZM4U5YHBTZY/\">Xie</a>)."
@@ -1804,6 +1815,7 @@
       ngcc_level: 256
       ref: "Table 2 (PDF p. 21)"
     - instance: Loong384
+      broken: "Public consistency equations recover shared secrets with practical lattice reduction (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3NE2MGXI6LLZEDV4R75OG7M4VGZNWBBL/\">Xie</a>)."
       ngcc_level: 384
       ref: "Table 2 (PDF p. 21)"
     - instance: Loong512
@@ -2077,6 +2089,7 @@
       - https://ngcc.dev/reports/kem-26.html
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/
       - https://github.com/acprk/ngcc-round1-cryptanalysis/tree/a3f0a6adb6b695922247d4b771f4deb73777a619/nss-hqc-seedy-width
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/
   instances:
     - instance: HQC-128
       ngcc_level: 128
@@ -2086,11 +2099,11 @@
       ngcc_level: 256
       ref: "Table 1 (PDF p. 26), Table 8 (PDF p. 40)"
     - instance: HQC-384
-      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), and a 256-bit decryption sub-seed both give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
+      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), static public-key decoding (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/\">Wang</a>) and a 256-bit decryption sub-seed each give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
       ngcc_level: 384
       ref: "Table 1 (PDF p. 26), Table 8 (PDF p. 40)"
     - instance: HQC-512
-      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), and a 256-bit decryption sub-seed both give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
+      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), static public-key decoding (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/\">Wang</a>) and a 256-bit decryption sub-seed each give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
       ngcc_level: 512
       ref: "Table 1 (PDF p. 26), Table 8 (PDF p. 40)"
 # Spec names the sets NTRE-<q>-<n>; code/KAT names are NTRE-128/256/512 (mapped by size and level).
@@ -2154,7 +2167,7 @@
   findings:
     url: https://ngcc.dev/reports/kem-29.html
     implementation: "The submitted code includes functions that derive the shared secret from public data alone (<a href=\"https://ngcc.dev/reports/kem-29.html#kem-29-1-the-submission-ships-a-complete-public-key-only-break\">Saarinen</a>)."
-    broken: "The specified basis exposes the secret transformation, so the key can be recovered from the public key in polynomial time (<a href=\"https://eprint.iacr.org/2026/2211\">Xiao et al.</a>)."
+    broken: "The specified basis exposes the secret transformation, so the key can be recovered from the public key in polynomial time (<a href=\"https://eprint.iacr.org/2026/2211\">Xiao et al.</a>). The submitted code does not implement this specified key generation (<a href=\"https://ngcc.dev/reports/kem-29.html#kem-29-2-the-specified-aligned-basis-directly-exposes-the-secret-isometry\">Saarinen</a>)."
     sources:
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AK5EF3YMTS3ND3WAA4DH3VYX5OHQLFGT/
       - https://ngcc.dev/reports/kem-29.html
@@ -2286,9 +2299,11 @@
       ngcc_level: 256
       ref: "§1.5 (PDF p. 7); Table 1 (PDF p. 10)"
     - instance: QUBE-384
+      implementation: "The optimised code derives keys and encryption randomness from 256-bit seeds, so search costs about 2^256 (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds\">Saarinen</a>). Keys and encapsulations are predictable (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RFAWJMFS3YHSQG4HMPKOCVYLX7BZK3YX/\">Xiong and Wang</a>). The FO check compares only part of each ciphertext (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-4-the-optimized-fo-check-compares-word-counts-as-byte-counts\">Saarinen</a>)."
       ngcc_level: 384
       ref: "§1.5 (PDF p. 7); Table 1 (PDF p. 10)"
     - instance: QUBE-512
+      implementation: "The optimised code derives keys and encryption randomness from 256-bit seeds, so search costs about 2^256 (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds\">Saarinen</a>). Keys and encapsulations are predictable (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RFAWJMFS3YHSQG4HMPKOCVYLX7BZK3YX/\">Xiong and Wang</a>). The FO check compares only part of each ciphertext (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-4-the-optimized-fo-check-compares-word-counts-as-byte-counts\">Saarinen</a>)."
       ngcc_level: 512
       ref: "§1.5 (PDF p. 7); Table 1 (PDF p. 10)"
 # Submitted code/KATs are lwekem128/256/512 = Rudraksh2-128/256/512-I (spec §2, PDF p. 16: "Rudraksh2 I parameter sets").

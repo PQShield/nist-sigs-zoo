@@ -5,6 +5,13 @@
   schemes: [HAETAE]
   programmes: [kpqc]
 
+- date: '2026-11-23'
+  added: '2026-12-09'
+  type: attack
+  description: "Wang, Wang, Li, Teng and Pang (<a href=\"https://eprint.iacr.org/2026/2994\">ePrint 2026/2994</a>) cost the code-based NGCC candidates with maximal minors. Evaluated with the specifications' own formulas, BAG-Loong-128 recovery costs about 2^121 bit operations, BAG-Piglet-128 key recovery about 2^118, and BRA key recovery about 2^116, 2^167 and 2^322 for the 128-, 256- and 512-bit sets after transposing the ideal code (<a href=\"https://ngcc.dev/reports/kem-03.html#kem-03-6-the-specifications-maximal-minors-formula-gives-costs-below-all-four-targets\">Saarinen</a> replayed the costs). All are below target. The BRA team disputes the transposition."
+  schemes: [BAG-Loong, BAG-Piglet, BRA]
+  programmes: [china-ngcc]
+
 - date: '2026-11-19'
   added: '2026-12-02'
   type: attack
@@ -29,6 +36,27 @@
   description: "MAYO: the MAYO team released faster implementations in MAYO-C (<a href=\"https://github.com/PQCMayo/MAYO-C/pull/15\">pull request 15</a> by Ward Beullens, commit <a href=\"https://github.com/PQCMayo/MAYO-C/commit/eb67d6a\">eb67d6a</a>): a new AVX2 + GFNI backend, a rewritten AVX-512 + GFNI backend and faster AVX2 code. The specification, keys and signatures are unchanged. We build upstream's default backend for the CPU (AVX-512 + GFNI on our benchmark machine) and re-benchmarked the round-3 sets on AWS c8i.4xlarge: signing is 26 to 39% faster (MAYO-five 836,777 to 507,004 cycles) and verification 15 to 23% faster. Upstream's known-answer tests pass."
   schemes: [MAYO]
 
+- date: '2026-11-15'
+  added: '2026-12-09'
+  type: attack
+  description: "HEP-QC: every seed expansion passes through a 208-bit XOF state in the submitted code, so key and shared-secret search for HEP-QC-5 and HEP-QC-7 cost about 2^208, below their 256- and 512-bit targets (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-6-every-seed-expansion-passes-through-a-208-bit-xof-state\">Saarinen</a>)."
+  schemes: [HEP-QC]
+  programmes: [china-ngcc]
+
+- date: '2026-11-15'
+  added: '2026-12-09'
+  type: attack
+  description: "QUBE-384 and QUBE-512: the optimised implementations expand keys and encryption randomness from 256-bit seeds, so key and shared-secret search costs about 2^256, below the 384- and 512-bit targets (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds\">Saarinen</a>)."
+  schemes: [QUBE]
+  programmes: [china-ngcc]
+
+- date: '2026-11-14'
+  added: '2026-12-09'
+  type: attack
+  description: "Xie extends the public-consistency lattice attack to LoongKEM Loong384: the 160-coefficient secret r2 is recovered and public re-encryption gives the shared secret (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3NE2MGXI6LLZEDV4R75OG7M4VGZNWBBL/\">Xie</a>)."
+  schemes: [LoongKEM]
+  programmes: [china-ngcc]
+
 - date: '2026-11-12'
   added: '2026-11-12'
   type: update
@@ -41,6 +69,13 @@
   description: "NGCC round 1: we checked every confirmed critical and high-severity finding on ngcc.dev against our data, and the PKC Forum, the ngcc-harness issues, the public analysis repositories and ePrint for findings ngcc.dev does not list. New broken flags: OPS-DSA, whose specified challenge sampler allows forgery from the public key in 2^39 to 2^90 trials (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/P72SIPCDX7C2TRO36VBHX7GGMKGDNCIH/\">Xiong and Wang</a>); the compact SQIsign2D2 sets, where one signature yields forgeries on fresh messages (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/2M2QPP46J6K3E623EXZXGCU2QFZFDIL6/\">Feussner</a>); BAG-Piglet, whose specified rejection key gives key recovery from decapsulation queries (<a href=\"https://ngcc.dev/reports/kem-04.html#kem-04-2-the-rejection-key-does-not-bind-the-received-ciphertext\">Saarinen</a>); MAMBA-Viper-384 and -512, whose specification derives every session secret from a 256-bit seed (<a href=\"https://ngcc.dev/reports/kem-21.html#kem-21-2-viper-384-and-512-derive-the-encapsulation-secret-from-a-256-bit-seed\">Saarinen</a>); FlexTree-160, where verifiers that follow the specification accept forgeries after about 2^40 work (<a href=\"https://ngcc.dev/reports/sign-11.html#sign-11-3-the-specified-ots-verifier-omits-its-encoding-checks\">Kudinov</a>); TRINE-128, whose specified unsalted round seeds allow forgery in about 2^95 work (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/2VDYFLE2UZG5ASUDLWANL5OTSRWTOTQ7/\">Feussner</a>); and UVW-256 signatures, which leak an equivalent signing key as at UVW-128 (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SDUWEI2UT7BAEIDNVKTSMJF3YYJXUDFQ/\">Feussner</a>, extended by <a href=\"https://ngcc.dev/reports/sign-32.html#sign-32-3-pair-correlated-signatures-recover-an-equivalent-uvw-128-or-uvw-256-signing-key\">Saarinen</a>). New warnings: HEP-QC, whose public key is distinguishable from random (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/XQ3A3A3IGNRQDLEQ6BD73ENALBGSDEO6/\">Xie</a>), and Rhyme-SHAKE-128, where a signer that follows the specified rejection bound leaks its secret (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3FOEXR4RO5COXIJ7RQZH2GSXCTAH7V3R/\">Feussner</a>). New implementation notes cover rejection keys over the re-encryption (CheetahKEM, LoongKEM), partial FO checks (QUBE), buffer overflows (Amoeba, MORNING-ATLAS), 32-bit message lengths (Aigis-Sig+, CS), message compression and short prehashes (COMPASS-SIG, VDOO, Amoeba), wrapper boundaries and signed-message opening (VDOO, MORNING-ATLAS), malleable encodings (SQIsignTriangle) and fail-open key generation (ZEN). Each flag credits and links its finding."
   programmes: [china-ngcc]
   schemes: [OPS-DSA, SQIsign2D2, BAG-Piglet, MAMBA-Viper, FlexTree, TRINE, UVW signature, HEP-QC, Rhyme, CheetahKEM, LoongKEM, QUBE, Amoeba, MORNING-ATLAS, Aigis-Sig+, CS, COMPASS-SIG, VDOO, SQIsignTriangle, ZEN]
+
+- date: '2026-11-01'
+  added: '2026-12-09'
+  type: attack
+  description: "NSS-HQC-384 and NSS-HQC-512: decoding the static public key costs about 2^373 and 2^490 before the quasi-cyclic discount and about 2^365 and 2^481 after it, below the 384- and 512-bit targets, with no full-size run (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/\">Wang</a>, replayed by <a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-7-static-key-decoding-misses-the-nss-hqc-384-and-512-targets\">Saarinen</a>; also <a href=\"https://eprint.iacr.org/2026/2994\">ePrint 2026/2994</a>)."
+  schemes: [NSS-HQC]
+  programmes: [china-ngcc]
 
 - date: '2026-10-26'
   added: '2026-11-12'

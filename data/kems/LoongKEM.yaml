@@ -44,6 +44,7 @@ parametersets:
   decaps_us: 13031.5
   bench_env: 2026-10-16-c8i.4xlarge
   notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+  broken: Public consistency equations recover shared secrets with practical lattice reduction (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3NE2MGXI6LLZEDV4R75OG7M4VGZNWBBL/">Xie</a>).
 - name: Loong512
   ngcc_level: 512
   pk: 10640

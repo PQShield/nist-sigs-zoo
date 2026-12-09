@@ -43,7 +43,7 @@ parametersets:
   decaps_us: 264073.6
   bench_env: 2026-10-16-c8i.4xlarge
   notes: Reference implementation.
-  broken: Ephemeral syndrome decoding (<a href="https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets">Saarinen</a>), and a 256-bit decryption sub-seed both give attacks below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/">Xiong and Wang</a>).
+  broken: Ephemeral syndrome decoding (<a href="https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets">Saarinen</a>), static public-key decoding (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/">Wang</a>) and a 256-bit decryption sub-seed each give attacks below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/">Xiong and Wang</a>).
 - name: HQC-512
   ngcc_level: 512
   pk: 27302
@@ -56,5 +56,5 @@ parametersets:
   decaps_us: 615966.9
   bench_env: 2026-10-16-c8i.4xlarge
   notes: Reference implementation.
-  broken: Ephemeral syndrome decoding (<a href="https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets">Saarinen</a>), and a 256-bit decryption sub-seed both give attacks below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/">Xiong and Wang</a>).
+  broken: Ephemeral syndrome decoding (<a href="https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets">Saarinen</a>), static public-key decoding (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/">Wang</a>) and a 256-bit decryption sub-seed each give attacks below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/">Xiong and Wang</a>).
 findings_url: https://ngcc.dev/reports/kem-26.html
