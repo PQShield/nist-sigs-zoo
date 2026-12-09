@@ -52,7 +52,7 @@ bench-kem/
     ├── ntruprime/        # libntruprime.cr.yp.to (tarball); build_libs.sh fetches+builds (Streamlined only)
     ├── saber/            # KULeuven-COSIC/SABER (AVX2, per-set source copy); ref/ is a git submodule
     ├── ntruplus/         # ntruplus/ntruplus (AVX2, KpqC final algorithm); ref/ is a git submodule
-    ├── smaugt/           # hmchoe0528/SMAUG-T_public (AVX2, KpqC final algorithm); ref/ is a git submodule
+    ├── smaugt/           # CryptoLabInc/SMAUG-T v1.2.0 (portable C, KpqC final code; sources in ref/SMAUG-T.zip); ref/ is a git submodule
     └── mike/             # tensor-mike/mike_c (isogeny NIKE, broadwell asm, wrapped as a KEM); ref/ is a git submodule
 ```
 
@@ -218,9 +218,9 @@ The shim adapts upstream API conventions to the KEM contract. Notes:
   test-harness `.c` `#include` `cpucycles.c` directly, so the scheme `Makefile`
   compiles it as an ordinary source file instead. A NIST round-3 finalist, not
   selected for standardisation.
-- **NTRU+** (ntruplus/ntruplus, KpqC-Final branch) exports the bare NIST API from its
+- **NTRU+** (ntruplus/ntruplus, main; same KATs as the KpqC-Final branch) exports the bare NIST API from its
   own objects — same no-wrap shape as SABER — pk == ct for all sets. The AVX2
-  implementation's hand-written `.s` files address per-set lookup tables (`_16xv`,
+  implementation's hand-written `.S` files address per-set lookup tables (`_16xv`,
   `zetas`, …) `%rip`-relative; those relocations only resolve when linking a shared
   object if the referenced symbols are DSO-local, so `consts.c` (where the tables are
   defined) is compiled separately with `-fvisibility=hidden` — otherwise `ld` refuses
@@ -228,16 +228,16 @@ The shim adapts upstream API conventions to the KEM contract. Notes:
   defines `crypto_kem_*`) keeps default visibility so the loader can still `dlsym` it.
   `randombytes.c` is bundled and getrandom-backed/self-seeding, so no RNG constructor
   is needed.
-- **SMAUG-T** (hmchoe0528/SMAUG-T_public, `optimized_implementation/kem`, AVX2) exports
-  a mode-namespaced API — `cryptolab_smaug<mode>_crypto_kem_*` (`<mode>` = `1`/`3`/`5` for
-  the T128/T192/T256 sets), selected at build time via `-DSMAUG_MODE=<mode>` — so the
-  shim wraps it like mlkem's `@MODE@` token. `randombytes.c` is bundled and
-  getrandom-backed/self-seeding; `rng.c` (AES-CTR-DRBG via OpenSSL) exists only for the
-  upstream's own KAT harness and is never linked in. pk/ct sizes come straight from
-  `include/parameters.h`'s byte-count macros (verified against upstream's own
-  `api.h` `#define`s). The upstream repo also carries a `TiMER` variant (Level-1-only,
-  reference implementation only, no AVX2) — omitted here since it has no optimized
-  build to benchmark against the others on equal footing.
+- **SMAUG-T** (CryptoLabInc/SMAUG-T v1.2.0, the KpqC final code; the older
+  `hmchoe0528/SMAUG-T_public` repo is deprecated and holds the pre-final algorithm). The
+  repository ships its sources only as `SMAUG-T.zip`, so the Makefile unpacks it into
+  `build/src/` and compiles the portable C `reference_implementation` (the release has
+  no AVX2 code). One `.so` per mode: `-DSMAUGT_CONFIG_MODE=SMAUGT_MODE{1,3,5,T}` (mode T is
+  TiMER) and `-DSMAUGT_CONFIG_NAMESPACE_PREFIX_MODE=<file>_`, so the API is
+  `<file>_keypair/enc/dec` (`ns` column in `params.tsv`), wrapped as `crypto_kem_*`.
+  `randombytes.c` is bundled and getrandom-backed. Upstream's KATs: unpack the zip, build
+  `reference_implementation` with CMake (the KAT generator needs OpenSSL) and run
+  `test_kat.sh`.
 - **MIKE** (tensor-mike/mike_c) is a *NIKE*, not a KEM, and is CMake-built: `schemes/mike/Makefile`
   runs one `cmake` build per prime choice (`fast` / `conservative`, shown on the site as
   fast / rigorous) with `MIKE_BUILD_TYPE=broadwell` (x86_64 asm GF arithmetic), then links the
