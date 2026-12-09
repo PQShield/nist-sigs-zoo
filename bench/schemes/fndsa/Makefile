@@ -1,6 +1,6 @@
 include ../../../bench-common/flags.mk
 CC      ?= cc
-CFLAGS  := -Wall -Wextra -DFNDSA_SHAKE256X4=1 $(BENCH_CFLAGS) -fPIC
+CFLAGS  := -Wall -Wextra $(BENCH_CFLAGS) -fPIC
 REF_DIR  = ref
 BUILD    = build
 
