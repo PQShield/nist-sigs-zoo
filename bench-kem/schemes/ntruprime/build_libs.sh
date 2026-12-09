@@ -18,8 +18,8 @@ set -euo pipefail
 # --- pinned upstream versions + SHA-256 (update together) ---
 RB_VER=20240318;  RB_URL="https://randombytes.cr.yp.to/librandombytes-${RB_VER}.tar.gz"
 RB_SHA=fae6fb839096e54ce8abb6dc8ae46ed67b02034474e83cbda088eddd2e584641
-NP_VER=20241021;  NP_URL="https://libntruprime.cr.yp.to/libntruprime-${NP_VER}.tar.gz"
-NP_SHA=1b027c1420554ab8282db309815f3265196d24bad89cf3bf7ee67915fa47e3dc
+NP_VER=20260717;  NP_URL="https://libntruprime.cr.yp.to/libntruprime-${NP_VER}.tar.gz"
+NP_SHA=768350cd57a9395d80545d2091ed27cd7ccf93c09b41671e4e50e053bcb0bff1
 
 # The global compiler flags (bench-common/flags.mk), passed in by the Makefile.
 : "${BENCH_CFLAGS:?run through make: BENCH_CFLAGS comes from bench-common/flags.mk}"
