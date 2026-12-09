@@ -14,48 +14,48 @@ parametersets:
   level: 1
   pk: 672
   ct: 672
-  keygen_cycles: 25739
-  encaps_cycles: 21287
-  decaps_cycles: 32807
-  keygen_us: 8.3
-  encaps_us: 6.9
-  decaps_us: 9.5
-  bench_env: 2026-10-16-c8i.4xlarge
+  keygen_cycles: 58378
+  encaps_cycles: 49446
+  decaps_cycles: 71471
+  keygen_us: 17.0
+  encaps_us: 14.4
+  decaps_us: 19.9
+  bench_env: 2026-12-09-c8i.4xlarge
 - name: SMAUG-T192
   recommended: true
   notes: Portable C reference implementation (KpqC final code v1.2.0, which has no AVX2 implementation).
   level: 3
   pk: 1088
   ct: 992
-  keygen_cycles: 39265
-  encaps_cycles: 38540
-  decaps_cycles: 54581
-  keygen_us: 11.8
-  encaps_us: 11.3
-  decaps_us: 15.1
-  bench_env: 2026-10-16-c8i.4xlarge
+  keygen_cycles: 111490
+  encaps_cycles: 104727
+  decaps_cycles: 124092
+  keygen_us: 32.0
+  encaps_us: 30.0
+  decaps_us: 34.8
+  bench_env: 2026-12-09-c8i.4xlarge
 - name: SMAUG-T256
   recommended: true
   notes: Portable C reference implementation (KpqC final code v1.2.0, which has no AVX2 implementation).
   level: 5
   pk: 1440
   ct: 1376
-  keygen_cycles: 49957
-  encaps_cycles: 49317
-  decaps_cycles: 69901
-  keygen_us: 14.5
-  encaps_us: 14.1
-  decaps_us: 19.1
-  bench_env: 2026-10-16-c8i.4xlarge
+  keygen_cycles: 177539
+  encaps_cycles: 176503
+  decaps_cycles: 192445
+  keygen_us: 50.1
+  encaps_us: 50.4
+  decaps_us: 53.3
+  bench_env: 2026-12-09-c8i.4xlarge
 - name: TiMER
   level: 1
   pk: 672
   ct: 608
   notes: Additional parameter set (spec v4.0 Table 3) for lightweight/IoT use; SMAUG-T128 with D2 encoding and p' = 8. The spec recommends limiting the number of encapsulations/decapsulations per key. Portable C reference implementation (KpqC final code v1.2.0, which has no AVX2 implementation).
-  keygen_cycles: 25702
-  encaps_cycles: 21002
-  decaps_cycles: 33104
-  keygen_us: 8.3
-  encaps_us: 6.8
-  decaps_us: 9.6
-  bench_env: 2026-10-16-c8i.4xlarge
+  keygen_cycles: 58482
+  encaps_cycles: 51057
+  decaps_cycles: 74144
+  keygen_us: 17.0
+  encaps_us: 14.9
+  decaps_us: 20.6
+  bench_env: 2026-12-09-c8i.4xlarge
