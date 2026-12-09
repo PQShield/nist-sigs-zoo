@@ -30,10 +30,10 @@ $$(BUILD)/$(1)_consts.o: $(REF)/$(2)/consts.c | $$(BUILD)
 $$(BUILD)/$(1).so: $(1)_shim.c $$(BUILD)/$(1)_consts.o ../../scheme.h | $$(BUILD)
 	$$(CC) $$(CFLAGS) -I$(REF)/$(2) -I$(REF)/$(2)/fips202 \
 	    -shared -o $$@ $(1)_shim.c $$(BUILD)/$(1)_consts.o \
-	    $(REF)/$(2)/kem.c $(REF)/$(2)/poly.c \
+	    $(REF)/$(2)/kem.c \
 	    $(REF)/$(2)/symmetric.c $(REF)/$(2)/randombytes.c \
 	    $(REF)/$(2)/fips202/fips202.c \
-	    $(REF)/$(2)/asm/*.s $(REF)/$(2)/fips202/KeccakP-1600-AVX2.s
+	    $(REF)/$(2)/asm/*.S $(REF)/$(2)/fips202/KeccakP-1600-AVX2.S
 endef
 
 $(eval $(call combo,ntruplus768,NTRU+768))
