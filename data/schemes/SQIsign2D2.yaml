@@ -31,6 +31,7 @@ versions:
     verification_us: 7236.4
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build applies a small patch to the submitted code.
+    implementation: The submitted reference verifier can take its verdict from stale stack memory, accepting an all-zero signature or a signature on another message after an earlier verification (<a href="https://ngcc.dev/reports/sign-25.html#sign-25-1-verifier-verdict-is-decided-by-stale-stack-contents">Saarinen</a>).
   - name: SQISign2Dsquare-Level3-eff
     ngcc_level: 256
     pk: 128
@@ -41,6 +42,7 @@ versions:
     verification_us: 20579.1
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build applies a small patch to the submitted code.
+    implementation: The submitted reference verifier can take its verdict from stale stack memory, accepting an all-zero signature or a signature on another message after an earlier verification (<a href="https://ngcc.dev/reports/sign-25.html#sign-25-1-verifier-verdict-is-decided-by-stale-stack-contents">Saarinen</a>).
   - name: SQISign2Dsquare-Level3-sec
     ngcc_level: 256
     pk: 132
@@ -51,6 +53,7 @@ versions:
     verification_us: 22988.2
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build applies a small patch to the submitted code.
+    implementation: The submitted reference verifier can take its verdict from stale stack memory, accepting an all-zero signature or a signature on another message after an earlier verification (<a href="https://ngcc.dev/reports/sign-25.html#sign-25-1-verifier-verdict-is-decided-by-stale-stack-contents">Saarinen</a>).
   - name: SQISign2Dsquare-Level5-eff
     ngcc_level: 512
     pk: 256

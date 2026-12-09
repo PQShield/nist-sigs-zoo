@@ -18,6 +18,7 @@ parametersets:
   decaps_us: 1339.4
   bench_env: 2026-10-16-c8i.4xlarge
   notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+  broken: The specified rejection key hashes the re-encryption, so about 57,000 decapsulation queries recover the secret key (<a href="https://ngcc.dev/reports/kem-04.html#kem-04-2-the-rejection-key-does-not-bind-the-received-ciphertext">Saarinen</a>). Maximal-minors key recovery costs about 2^118 bit operations, below the 128-bit target (<a href="https://eprint.iacr.org/2026/2994">Wang et al.</a>, extended by <a href="https://ngcc.dev/reports/kem-04.html#kem-04-3-removing-one-error-block-puts-maximal-minors-key-recovery-below-the-bag-piglet-128-target">Saarinen</a>).
 - name: bag_piglet_256
   ngcc_level: 256
   pk: 1573

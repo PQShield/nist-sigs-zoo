@@ -42,6 +42,7 @@ parametersets:
   decaps_us: 2808.1
   bench_env: 2026-10-16-c8i.4xlarge
   notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+  implementation: The optimised code derives keys and encryption randomness from 256-bit seeds, so search costs about 2^256 (<a href="https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds">Saarinen</a>). Keys and encapsulations are predictable (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RFAWJMFS3YHSQG4HMPKOCVYLX7BZK3YX/">Xiong and Wang</a>). The FO check compares only part of each ciphertext (<a href="https://ngcc.dev/reports/kem-33.html#kem-33-4-the-optimized-fo-check-compares-word-counts-as-byte-counts">Saarinen</a>).
 - name: QUBE-512
   ngcc_level: 512
   pk: 34028
@@ -54,5 +55,6 @@ parametersets:
   decaps_us: 6569.7
   bench_env: 2026-10-16-c8i.4xlarge
   notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+  implementation: The optimised code derives keys and encryption randomness from 256-bit seeds, so search costs about 2^256 (<a href="https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds">Saarinen</a>). Keys and encapsulations are predictable (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RFAWJMFS3YHSQG4HMPKOCVYLX7BZK3YX/">Xiong and Wang</a>). The FO check compares only part of each ciphertext (<a href="https://ngcc.dev/reports/kem-33.html#kem-33-4-the-optimized-fo-check-compares-word-counts-as-byte-counts">Saarinen</a>).
 findings_url: https://ngcc.dev/reports/kem-33.html
 implementation: The optimised implementation produces predictable keys and encapsulations (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RFAWJMFS3YHSQG4HMPKOCVYLX7BZK3YX/">Xiong and Wang</a>). Its FO check compares only part of each ciphertext, so one altered ciphertext decapsulates to the challenge key (<a href="https://ngcc.dev/reports/kem-33.html#kem-33-4-the-optimized-fo-check-compares-word-counts-as-byte-counts">Saarinen</a>).

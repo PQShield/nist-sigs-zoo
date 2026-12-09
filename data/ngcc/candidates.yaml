@@ -83,6 +83,7 @@
     sources:
       - https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/84_EKMOtk_M/m/ZNMqLQ07BAAJ
       - https://ngcc.dev/reports/sign-02.html
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/F4GNQLORBJWXMMKZWFGTLOT7GRTRKXYI/
   instances:
     - instance: BiT-128
       broken: "Equivalent signing keys can be recovered from a large but practical number of public signatures, enabling forgeries (<a href=\"https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/84_EKMOtk_M/m/ZNMqLQ07BAAJ\">Feussner</a>)."
@@ -92,6 +93,7 @@
       ngcc_level: 256
       ref: "Sec. 6.3, Table 9 (PDF p. 34)"
     - instance: BiT-512
+      implementation: "The submitted code accepts several byte encodings of the same hint, so one valid signature can be rewritten into distinct valid ones (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/F4GNQLORBJWXMMKZWFGTLOT7GRTRKXYI/\">Jin</a>)."
       broken: "The unsalted 512-bit message digest limits forgery resistance to about 2^256 work, below the 512-bit target (<a href=\"https://ngcc.dev/reports/sign-02.html#sign-02-1-a-512-bit-unsalted-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>)."
       ngcc_level: 512
       ref: "Sec. 6.3, Table 9 (PDF p. 34)"
@@ -258,6 +260,7 @@
     sources:
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/7IKAN5MO7PADYUNOO6PUQNQP6VP7YW7C/
       - https://ngcc.dev/reports/sign-06.html
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/5GFCMSYVGVAEWZQAYUR6QFMGBFDYQ6MT/
   instances:
     - instance: COMPASS-SIG-128
       ngcc_level: 128
@@ -267,11 +270,11 @@
       ngcc_level: 256
       ref: "Table 1 and Table 2 (PDF p. 15)"
     - instance: COMPASS-SIG-384
-      implementation: "The key pair expands from a 256-bit seed (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-2-the-implementation-expands-the-entire-key-pair-from-a-256-bit-root\">Saarinen</a>), the message representative has 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>) and long messages are compressed to 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-6-the-shake-wrapper-compresses-the-message-representative-input-to-256-bits\">Saarinen</a>). Each puts this set below its target, as does the shrunken challenge space (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/7IKAN5MO7PADYUNOO6PUQNQP6VP7YW7C/\">Sun</a>)."
+      implementation: "The key pair expands from a 256-bit seed (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-2-the-implementation-expands-the-entire-key-pair-from-a-256-bit-root\">Saarinen</a>), the message representative has 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>) and long messages are compressed to 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-6-the-shake-wrapper-compresses-the-message-representative-input-to-256-bits\">Saarinen</a>). The challenge space shrinks (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/7IKAN5MO7PADYUNOO6PUQNQP6VP7YW7C/\">Sun</a>) and replayed XOF blocks duplicate secret polynomial tails (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/5GFCMSYVGVAEWZQAYUR6QFMGBFDYQ6MT/\">Liu and Xie</a>)."
       ngcc_level: 384
       ref: "Table 1 and Table 2 (PDF p. 15)"
     - instance: COMPASS-SIG-512
-      implementation: "The key pair expands from a 256-bit seed (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-2-the-implementation-expands-the-entire-key-pair-from-a-256-bit-root\">Saarinen</a>), the message representative has 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>) and long messages are compressed to 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-6-the-shake-wrapper-compresses-the-message-representative-input-to-256-bits\">Saarinen</a>). Each puts this set below its target, as does the shrunken challenge space (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/7IKAN5MO7PADYUNOO6PUQNQP6VP7YW7C/\">Sun</a>)."
+      implementation: "The key pair expands from a 256-bit seed (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-2-the-implementation-expands-the-entire-key-pair-from-a-256-bit-root\">Saarinen</a>), the message representative has 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>) and long messages are compressed to 256 bits (<a href=\"https://ngcc.dev/reports/sign-06.html#sign-06-6-the-shake-wrapper-compresses-the-message-representative-input-to-256-bits\">Saarinen</a>). The challenge space shrinks (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/7IKAN5MO7PADYUNOO6PUQNQP6VP7YW7C/\">Sun</a>) and replayed XOF blocks duplicate secret polynomial tails (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/5GFCMSYVGVAEWZQAYUR6QFMGBFDYQ6MT/\">Liu and Xie</a>)."
       ngcc_level: 512
       ref: "Table 1 and Table 2 (PDF p. 15)"
 # Assumption also uses BSTMSIS (spec Sec. 3). No recommended set.
@@ -320,10 +323,12 @@
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/PHSEM2FMDUS6IKY4N3GQCIZLFJEWMIVK/
   instances:
     - instance: DARTS128
+      implementation: "The submitted code decodes noncanonical low-bit fields, so one valid signature can be rewritten into distinct valid ones (<a href=\"https://ngcc.dev/reports/sign-08.html#sign-08-6-low-bits-decoding-accepts-noncanonical-fields-giving-byte-distinct-valid-signatures\">Saarinen</a>)."
       broken: "A restart in the signing procedure leaks an equivalent signing key after tens of millions of public signatures, enabling forgery (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/62AUZI56IWGEN34OQTD6Z2U6APFMRYWC/\">Shi</a>)."
       ngcc_level: 128
       ref: "Sec. 1.5, Table 2 and Table 3 (PDF p. 13, 22)"
     - instance: DARTS256
+      implementation: "The submitted code decodes noncanonical low-bit fields, so one valid signature can be rewritten into distinct valid ones (<a href=\"https://ngcc.dev/reports/sign-08.html#sign-08-6-low-bits-decoding-accepts-noncanonical-fields-giving-byte-distinct-valid-signatures\">Saarinen</a>)."
       ngcc_level: 256
       ref: "Sec. 1.5, Table 2 and Table 3 (PDF p. 13, 22)"
     - instance: DARTS512
@@ -553,26 +558,33 @@
       - https://github.com/martinfeussner/NGCC-Signature-Audit/tree/d03848f40a49a1d1d146e33c88ce251ac092439d/Lynxer
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/
       - https://github.com/acprk/ngcc-round1-cryptanalysis/tree/fffffb85983e71188430446f526ede3a211aded0/lynxer-bavc-tccr-multitarget
+      - https://eprint.iacr.org/2026/3050
   instances:
     - instance: Lynxer-160s
+      implementation: "The code reads the sampled linear layers with the wrong row stride, which cuts their rank and allows key recovery in about 2^141.5 work, above the 128-bit target (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
       ngcc_level: 128
       ref: "Sec. 6.1 (PDF p. 53) and Sec. 6.4, Table 5 (PDF p. 56)"
     - instance: Lynxer-160f
+      implementation: "The code reads the sampled linear layers with the wrong row stride, which cuts their rank and allows key recovery in about 2^141.5 work, above the 128-bit target (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
       ngcc_level: 128
       ref: "Sec. 6.1 (PDF p. 53) and Sec. 6.4, Table 5 (PDF p. 56)"
     - instance: Lynxer-256s
+      implementation: "The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
       broken: "A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/\">Feussner</a>). One signature also allows key recovery below the target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/\">Xiong and Wang</a>)."
       ngcc_level: 256
       ref: "Sec. 6.1 (PDF p. 53) and Sec. 6.4, Table 5 (PDF p. 56)"
     - instance: Lynxer-256f
+      implementation: "The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
       broken: "A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/\">Feussner</a>). One signature also allows key recovery below the target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/\">Xiong and Wang</a>)."
       ngcc_level: 256
       ref: "Sec. 6.1 (PDF p. 53) and Sec. 6.4, Table 5 (PDF p. 56)"
     - instance: Lynxer-384s
+      implementation: "The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
       broken: "A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/\">Feussner</a>). One signature also allows key recovery below the target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/\">Xiong and Wang</a>)."
       ngcc_level: 384
       ref: "Sec. 6.1 (PDF p. 53) and Sec. 6.4, Table 5 (PDF p. 56)"
     - instance: Lynxer-384f
+      implementation: "The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
       broken: "A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/\">Feussner</a>). One signature also allows key recovery below the target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/\">Xiong and Wang</a>)."
       ngcc_level: 384
       ref: "Sec. 6.1 (PDF p. 53) and Sec. 6.4, Table 5 (PDF p. 56)"
@@ -757,25 +769,27 @@
       ngcc_level: 128
       ref: "Addition PDF, App. D Table 9 (p. 1); main spec Table 4 (PDF p. 40)"
     - instance: Phoenix-SM3-256s
+      implementation: "The submitted SM3 code is a plain Merkle-Damgard hash. Its fixed points let one of 2^64 signatures verify on a longer message with about 2^192 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature\">Saarinen</a>)."
       ngcc_level: 256
       ref: "Addition PDF, App. D Table 9 (p. 1); main spec Table 4 (PDF p. 40)"
     - instance: Phoenix-SM3-256f
+      implementation: "The submitted SM3 code is a plain Merkle-Damgard hash. Its fixed points let one of 2^64 signatures verify on a longer message with about 2^192 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature\">Saarinen</a>)."
       ngcc_level: 256
       ref: "Addition PDF, App. D Table 9 (p. 1); main spec Table 4 (PDF p. 40)"
     - instance: Phoenix-SM3-384s
-      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>)."
+      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature\">Saarinen</a>)."
       ngcc_level: 384
       ref: "Addition PDF, App. D Table 9 (p. 1); main spec Table 4 (PDF p. 40)"
     - instance: Phoenix-SM3-384f
-      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>)."
+      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature\">Saarinen</a>)."
       ngcc_level: 384
       ref: "Addition PDF, App. D Table 9 (p. 1); main spec Table 4 (PDF p. 40)"
     - instance: Phoenix-SM3-512s
-      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>)."
+      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature\">Saarinen</a>)."
       ngcc_level: 512
       ref: "Addition PDF, App. D Table 9 (p. 1); main spec Table 4 (PDF p. 40)"
     - instance: Phoenix-SM3-512f
-      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>)."
+      implementation: "The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security\">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature\">Saarinen</a>)."
       ngcc_level: 512
       ref: "Addition PDF, App. D Table 9 (p. 1); main spec Table 4 (PDF p. 40)"
 # Spec spells the name "Qingluan-N"; instance names per KAT files / ALGORITHM_INSTANCE headers ("QingLuan-N"; inventory.py shows only -512).
@@ -870,36 +884,37 @@
     sources:
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3FOEXR4RO5COXIJ7RQZH2GSXCTAH7V3R/
       - https://ngcc.dev/reports/sign-22.html
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/
   instances:
     - instance: Rhyme-SM3-128
-      implementation: "In the SM3 build, messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>)."
+      implementation: "Messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>). Challenge weights below the specified ones allow forgery with about 2^108 trials, below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/\">LK-PQC-Hunter</a>)."
       ngcc_level: 128
       ref: "§5.1 Table 3 (PDF p. 53)"
     - instance: Rhyme-SM3-256
-      implementation: "In the SM3 build, messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>)."
+      implementation: "Messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>). Challenge weights below the specified ones allow forgery with about 2^212 trials, below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/\">LK-PQC-Hunter</a>)."
       ngcc_level: 256
       ref: "§5.1 Table 3 (PDF p. 53)"
     - instance: Rhyme-SM3-384
-      implementation: "In the SM3 build long messages all map to the same value, and the key seed and message digest limit attacks to about 2^256 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>)."
+      implementation: "Long messages all map to one value (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>). The key seed and message digest limit attacks to about 2^256 work (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root\">Saarinen</a>; <a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>). Too-small challenge weights allow forgery in about 2^308 trials; all fall below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/\">LK-PQC-Hunter</a>)."
       ngcc_level: 384
       ref: "§5.1 Table 3 (PDF p. 53)"
     - instance: Rhyme-SM3-512
-      implementation: "In the SM3 build long messages all map to the same value, and the key seed and message digest limit attacks to about 2^256 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>)."
+      implementation: "Long messages all map to one value (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3\">Saarinen</a>). The key seed and message digest limit attacks to about 2^256 work (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root\">Saarinen</a>; <a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>). Too-small challenge weights allow forgery in about 2^425 trials; all fall below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/\">LK-PQC-Hunter</a>)."
       ngcc_level: 512
       ref: "§5.1 Table 3 (PDF p. 53)"
     - instance: Rhyme-SHAKE-128
-      warning: "A signer that follows the specification's rejection bound leaks the secret tail after 40,000 signatures, enabling forgery. The submitted signer is not affected (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3FOEXR4RO5COXIJ7RQZH2GSXCTAH7V3R/\">Feussner</a>)."
+      broken: "The specification's closed-form rejection bound is too small. With a fixed sampling order, chosen-message signatures leak the secret tail and allow forgery from at most 40,000 signatures. The submitted signer uses a safe bound and is not affected (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3FOEXR4RO5COXIJ7RQZH2GSXCTAH7V3R/\">Feussner</a>)."
       ngcc_level: 128
       ref: "§5.1 Table 3 (PDF p. 53)"
     - instance: Rhyme-SHAKE-256
       ngcc_level: 256
       ref: "§5.1 Table 3 (PDF p. 53)"
     - instance: Rhyme-SHAKE-384
-      implementation: "The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root\">Saarinen</a>)."
+      implementation: "The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root\">Saarinen</a>; <a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>)."
       ngcc_level: 384
       ref: "§5.1 Table 3 (PDF p. 53)"
     - instance: Rhyme-SHAKE-512
-      implementation: "The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root\">Saarinen</a>)."
+      implementation: "The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root\">Saarinen</a>; <a href=\"https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits\">Saarinen</a>)."
       ngcc_level: 512
       ref: "§5.1 Table 3 (PDF p. 53)"
 # Table 10 (PDF p. 51): lambda in {128, 256, 512} is the "target security level". No 384 set, no recommended set.
@@ -983,12 +998,15 @@
       ngcc_level: 128
       ref: "§4.2 (PDF pp. 58-59); Addition p. 1; Table 6.1 (PDF p. 61)"
     - instance: SQISign2Dsquare-Level2-sec
+      implementation: "The submitted reference verifier can take its verdict from stale stack memory, accepting an all-zero signature or a signature on another message after an earlier verification (<a href=\"https://ngcc.dev/reports/sign-25.html#sign-25-1-verifier-verdict-is-decided-by-stale-stack-contents\">Saarinen</a>)."
       ngcc_level: 128
       ref: "§4.2 (PDF pp. 58-59); Addition p. 1; Table 6.1 (PDF p. 61)"
     - instance: SQISign2Dsquare-Level3-eff
+      implementation: "The submitted reference verifier can take its verdict from stale stack memory, accepting an all-zero signature or a signature on another message after an earlier verification (<a href=\"https://ngcc.dev/reports/sign-25.html#sign-25-1-verifier-verdict-is-decided-by-stale-stack-contents\">Saarinen</a>)."
       ngcc_level: 256
       ref: "§4.2 (PDF pp. 58-59); Addition p. 1; Table 6.1 (PDF p. 61)"
     - instance: SQISign2Dsquare-Level3-sec
+      implementation: "The submitted reference verifier can take its verdict from stale stack memory, accepting an all-zero signature or a signature on another message after an earlier verification (<a href=\"https://ngcc.dev/reports/sign-25.html#sign-25-1-verifier-verdict-is-decided-by-stale-stack-contents\">Saarinen</a>)."
       ngcc_level: 256
       ref: "§4.2 (PDF pp. 58-59); Addition p. 1; Table 6.1 (PDF p. 61)"
     - instance: SQISign2Dsquare-Level5-eff
@@ -1110,14 +1128,18 @@
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/BZPZIT2TNBMEG7CPGNOUELVXPYUAQTDZ/
       - https://ngcc.dev/reports/sign-29.html
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/ECMH3PMGM2NWJG4JIBQBCKQ6U5CBUDDA/
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AJF5VVYQAJTICBWFFS5DHIO4U2FZZOXT/
   instances:
     - instance: Tins128
+      info: "The designers withdrew Tins on 2026-09-25 after a witness-recovery attack (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AJF5VVYQAJTICBWFFS5DHIO4U2FZZOXT/\">Tins team</a>)."
       ngcc_level: 128
       ref: "§5 Table 2 (PDF p. 17)"
     - instance: Tins256
+      info: "The designers withdrew Tins on 2026-09-25 after a witness-recovery attack (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AJF5VVYQAJTICBWFFS5DHIO4U2FZZOXT/\">Tins team</a>)."
       ngcc_level: 256
       ref: "§5 Table 2 (PDF p. 17)"
     - instance: Tins512
+      info: "The designers withdrew Tins on 2026-09-25 after a witness-recovery attack (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AJF5VVYQAJTICBWFFS5DHIO4U2FZZOXT/\">Tins team</a>)."
       ngcc_level: 512
       ref: "§5 Table 2 (PDF p. 17)"
 # §4 (PDF p. 14): "two sets of parameters for each bit security 128, 256 and 512" (Balanced, ShortSig); neither is designated recommended.
@@ -1214,6 +1236,7 @@
       recommended: true
       ref: "§1.6 Table 1 (PDF p. 15)"
     - instance: UVW-512
+      warning: "The specified pair sampler leaves hidden pairs in signatures, which recover the signing key for UVW-128 and UVW-256. The same pair pattern appears here, but key recovery is not shown (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SDUWEI2UT7BAEIDNVKTSMJF3YYJXUDFQ/\">Feussner</a>, extended by <a href=\"https://ngcc.dev/reports/sign-32.html#sign-32-3-pair-correlated-signatures-recover-an-equivalent-uvw-128-or-uvw-256-signing-key\">Saarinen</a>)."
       ngcc_level: 512
       recommended: true
       ref: "§1.6 Table 1 (PDF p. 15)"
@@ -1350,8 +1373,10 @@
       - https://ngcc.dev/reports/kem-03.html
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/632RW5CKKAJXJ3GBZ7ZL6RE7CLCVYFGQ/
       - https://github.com/acprk/ngcc-round1-cryptanalysis/tree/e6b324cd411758ab5b18a08de999276bf260c9aa/bag-loong-spec-level
+      - https://eprint.iacr.org/2026/2994
   instances:
     - instance: BAG-Loong-128
+      broken: "The specification's own maximal-minors formula puts recovery at about 2^121 bit operations, below the 128-bit target (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-03.html#kem-03-6-the-specifications-maximal-minors-formula-gives-costs-below-all-four-targets\">Saarinen</a>)."
       ngcc_level: 128
       ref: "§3 parameter sets 'classical security levels of 128, 256, 384, 512' (PDF pp. 3, 8, Table 1)"
     - instance: BAG-Loong-256
@@ -1380,8 +1405,10 @@
     broken: "The specified rejection key hashes the re-encryption instead of the received ciphertext, so decapsulation queries recover the secret key: about 57,000 at BAG-Piglet-128, every set affected (<a href=\"https://ngcc.dev/reports/kem-04.html#kem-04-2-the-rejection-key-does-not-bind-the-received-ciphertext\">Saarinen</a>)."
     sources:
       - https://ngcc.dev/reports/kem-04.html
+      - https://eprint.iacr.org/2026/2994
   instances:
     - instance: bag_piglet_128
+      broken: "The specified rejection key hashes the re-encryption, so about 57,000 decapsulation queries recover the secret key (<a href=\"https://ngcc.dev/reports/kem-04.html#kem-04-2-the-rejection-key-does-not-bind-the-received-ciphertext\">Saarinen</a>). Maximal-minors key recovery costs about 2^118 bit operations, below the 128-bit target (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-04.html#kem-04-3-removing-one-error-block-puts-maximal-minors-key-recovery-below-the-bag-piglet-128-target\">Saarinen</a>)."
       ngcc_level: 128
       ref: "'128, 256, 384, 512 bits of security' (PDF pp. 3, 7-8, Table 1; BAG-Piglet-128)"
     - instance: bag_piglet_256
@@ -1432,14 +1459,18 @@
     implementation: "The submitted decapsulation ignores padding bits, so altered copies of a challenge ciphertext decapsulate to the same key, breaking IND-CCA security (<a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-4-ignored-padding-bits-make-ciphertexts-malleable-without-changing-the-key\">Saarinen</a>)."
     sources:
       - https://ngcc.dev/reports/kem-06.html
+      - https://eprint.iacr.org/2026/2994
   instances:
     - instance: BRA-128
+      broken: "Transposing the ideal code gives maximal-minors key recovery at about 2^116 bit operations at the specification's matrix exponent 2, below the 128-bit target (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-8-transposing-the-ideal-code-puts-maximal-minors-key-recovery-below-the-bra-targets\">Saarinen</a>)."
       ngcc_level: 128
       ref: "Table 2-3 (PDF p. 16; categories on p. 1)"
     - instance: BRA-256
+      broken: "Transposing the ideal code gives maximal-minors key recovery at about 2^167 bit operations, below the 256-bit target for every matrix exponent up to 3 (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-8-transposing-the-ideal-code-puts-maximal-minors-key-recovery-below-the-bra-targets\">Saarinen</a>)."
       ngcc_level: 256
       ref: "Table 2-3 (PDF p. 16)"
     - instance: BRA-512
+      broken: "Transposing the ideal code gives maximal-minors key recovery at about 2^322 bit operations, below the 512-bit target for every matrix exponent up to 3 (<a href=\"https://eprint.iacr.org/2026/2994\">Wang et al.</a>, extended by <a href=\"https://ngcc.dev/reports/kem-06.html#kem-06-8-transposing-the-ideal-code-puts-maximal-minors-key-recovery-below-the-bra-targets\">Saarinen</a>)."
       ngcc_level: 512
       ref: "Table 2-3 (PDF p. 16)"
 
@@ -1773,9 +1804,11 @@
       omit: "Intermediate 192-bit set; not an NGCC target (spec §4 Table 4.1, PDF p. 18)"
       ref: "§4 Table 4.1 (PDF p. 18)"
     - instance: HEP-QC-5
+      implementation: "Keys and the first encapsulation in each process are reproducible (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-1-publicly-reproducible-secret-keys\">Saarinen</a>). Every seed expansion passes through a 208-bit XOF state, so key and shared-secret search cost about 2^208, below this set's target (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-6-every-seed-expansion-passes-through-a-208-bit-xof-state\">Saarinen</a>)."
       ngcc_level: 256
       ref: "§4 Table 4.1 (PDF p. 18)"
     - instance: HEP-QC-7
+      implementation: "Keys and the first encapsulation in each process are reproducible (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-1-publicly-reproducible-secret-keys\">Saarinen</a>). Every seed expansion passes through a 208-bit XOF state, so key and shared-secret search cost about 2^208, below this set's target (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-6-every-seed-expansion-passes-through-a-208-bit-xof-state\">Saarinen</a>)."
       broken: "Key generation has at most 2^256 possible seeds, below the 512-bit target (<a href=\"https://ngcc.dev/reports/kem-17.html#kem-17-2-hep-qc-7-has-at-most-256-bits-of-key-generation-support\">Saarinen</a>)."
       ngcc_level: 512
       ref: "§4 Table 4.1 (PDF p. 18)"
@@ -1794,6 +1827,7 @@
     sources:
       - https://ngcc.dev/reports/kem-18.html
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/VBOUFRS2CDGNLPEAR4ZBKZM4U5YHBTZY/
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3NE2MGXI6LLZEDV4R75OG7M4VGZNWBBL/
   instances:
     - instance: Loong128
       broken: "Public consistency equations recover shared secrets with practical lattice reduction (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/VBOUFRS2CDGNLPEAR4ZBKZM4U5YHBTZY/\">Xie</a>)."
@@ -1804,6 +1838,7 @@
       ngcc_level: 256
       ref: "Table 2 (PDF p. 21)"
     - instance: Loong384
+      broken: "Public consistency equations recover shared secrets with practical lattice reduction (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3NE2MGXI6LLZEDV4R75OG7M4VGZNWBBL/\">Xie</a>)."
       ngcc_level: 384
       ref: "Table 2 (PDF p. 21)"
     - instance: Loong512
@@ -2077,6 +2112,7 @@
       - https://ngcc.dev/reports/kem-26.html
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/
       - https://github.com/acprk/ngcc-round1-cryptanalysis/tree/a3f0a6adb6b695922247d4b771f4deb73777a619/nss-hqc-seedy-width
+      - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/
   instances:
     - instance: HQC-128
       ngcc_level: 128
@@ -2086,11 +2122,11 @@
       ngcc_level: 256
       ref: "Table 1 (PDF p. 26), Table 8 (PDF p. 40)"
     - instance: HQC-384
-      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), and a 256-bit decryption sub-seed both give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
+      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), static public-key decoding (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/\">Wang</a>) and a 256-bit decryption sub-seed each give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
       ngcc_level: 384
       ref: "Table 1 (PDF p. 26), Table 8 (PDF p. 40)"
     - instance: HQC-512
-      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), and a 256-bit decryption sub-seed both give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
+      broken: "Ephemeral syndrome decoding (<a href=\"https://ngcc.dev/reports/kem-26.html#kem-26-3-ephemeral-syndrome-decoding-misses-the-256-384-and-512-bit-targets\">Saarinen</a>), static public-key decoding (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/EGVF5KFURYZWTINU2KQILECGE6HIPI5V/\">Wang</a>) and a 256-bit decryption sub-seed each give attacks below this set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SZSEV56NMNPV7244JS57WKI27Z3MDZLP/\">Xiong and Wang</a>)."
       ngcc_level: 512
       ref: "Table 1 (PDF p. 26), Table 8 (PDF p. 40)"
 # Spec names the sets NTRE-<q>-<n>; code/KAT names are NTRE-128/256/512 (mapped by size and level).
@@ -2154,7 +2190,7 @@
   findings:
     url: https://ngcc.dev/reports/kem-29.html
     implementation: "The submitted code includes functions that derive the shared secret from public data alone (<a href=\"https://ngcc.dev/reports/kem-29.html#kem-29-1-the-submission-ships-a-complete-public-key-only-break\">Saarinen</a>)."
-    broken: "The specified basis exposes the secret transformation, so the key can be recovered from the public key in polynomial time (<a href=\"https://eprint.iacr.org/2026/2211\">Xiao et al.</a>)."
+    broken: "The specified basis exposes the secret transformation, so the key can be recovered from the public key in polynomial time (<a href=\"https://eprint.iacr.org/2026/2211\">Xiao et al.</a>). The submitted code does not implement this specified key generation (<a href=\"https://ngcc.dev/reports/kem-29.html#kem-29-2-the-specified-aligned-basis-directly-exposes-the-secret-isometry\">Saarinen</a>)."
     sources:
       - https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AK5EF3YMTS3ND3WAA4DH3VYX5OHQLFGT/
       - https://ngcc.dev/reports/kem-29.html
@@ -2286,9 +2322,11 @@
       ngcc_level: 256
       ref: "§1.5 (PDF p. 7); Table 1 (PDF p. 10)"
     - instance: QUBE-384
+      implementation: "The optimised code derives keys and encryption randomness from 256-bit seeds, so search costs about 2^256 (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds\">Saarinen</a>). Keys and encapsulations are predictable (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RFAWJMFS3YHSQG4HMPKOCVYLX7BZK3YX/\">Xiong and Wang</a>). The FO check compares only part of each ciphertext (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-4-the-optimized-fo-check-compares-word-counts-as-byte-counts\">Saarinen</a>)."
       ngcc_level: 384
       ref: "§1.5 (PDF p. 7); Table 1 (PDF p. 10)"
     - instance: QUBE-512
+      implementation: "The optimised code derives keys and encryption randomness from 256-bit seeds, so search costs about 2^256 (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds\">Saarinen</a>). Keys and encapsulations are predictable (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/RFAWJMFS3YHSQG4HMPKOCVYLX7BZK3YX/\">Xiong and Wang</a>). The FO check compares only part of each ciphertext (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-4-the-optimized-fo-check-compares-word-counts-as-byte-counts\">Saarinen</a>)."
       ngcc_level: 512
       ref: "§1.5 (PDF p. 7); Table 1 (PDF p. 10)"
 # Submitted code/KATs are lwekem128/256/512 = Rudraksh2-128/256/512-I (spec §2, PDF p. 16: "Rudraksh2 I parameter sets").

@@ -18,6 +18,7 @@ parametersets:
   decaps_us: 24883.0
   bench_env: 2026-10-16-c8i.4xlarge
   notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+  broken: The specification's own maximal-minors formula puts recovery at about 2^121 bit operations, below the 128-bit target (<a href="https://eprint.iacr.org/2026/2994">Wang et al.</a>, extended by <a href="https://ngcc.dev/reports/kem-03.html#kem-03-6-the-specifications-maximal-minors-formula-gives-costs-below-all-four-targets">Saarinen</a>).
 - name: BAG-Loong-256
   ngcc_level: 256
   pk: 6597

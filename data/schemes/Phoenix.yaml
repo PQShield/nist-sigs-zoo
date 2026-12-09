@@ -123,6 +123,7 @@ versions:
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build does not reproduce the submitted test vectors (cause unknown).
     info: Our build does not reproduce the submitted test vectors.
+    implementation: The submitted SM3 code is a plain Merkle-Damgard hash. Its fixed points let one of 2^64 signatures verify on a longer message with about 2^192 work, below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature">Saarinen</a>).
   - name: Phoenix-SM3-256f
     ngcc_level: 256
     pk: 64
@@ -134,6 +135,7 @@ versions:
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build does not reproduce the submitted test vectors (cause unknown).
     info: Our build does not reproduce the submitted test vectors.
+    implementation: The submitted SM3 code is a plain Merkle-Damgard hash. Its fixed points let one of 2^64 signatures verify on a longer message with about 2^192 work, below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature">Saarinen</a>).
   - name: Phoenix-SM3-384s
     ngcc_level: 384
     pk: 96
@@ -145,7 +147,7 @@ versions:
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build does not reproduce the submitted test vectors (cause unknown).
     info: Our build does not reproduce the submitted test vectors.
-    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>).
+    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature">Saarinen</a>).
   - name: Phoenix-SM3-384f
     ngcc_level: 384
     pk: 96
@@ -157,7 +159,7 @@ versions:
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build does not reproduce the submitted test vectors (cause unknown).
     info: Our build does not reproduce the submitted test vectors.
-    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>).
+    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature">Saarinen</a>).
   - name: Phoenix-SM3-512s
     ngcc_level: 512
     pk: 128
@@ -169,7 +171,7 @@ versions:
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build does not reproduce the submitted test vectors (cause unknown).
     info: Our build does not reproduce the submitted test vectors.
-    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>).
+    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature">Saarinen</a>).
   - name: Phoenix-SM3-512f
     ngcc_level: 512
     pk: 128
@@ -181,5 +183,5 @@ versions:
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build does not reproduce the submitted test vectors (cause unknown).
     info: Our build does not reproduce the submitted test vectors.
-    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256, below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>).
+    implementation: The submitted SM3 code compresses messages to 256 bits, so a second preimage after one signing query costs about 2^256 (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-4-a-256-bit-sm3-prehash-caps-message-retargeting-security">Saarinen</a>). Its fixed points also extend one of 2^64 signatures with about 2^192 work; both are below this set's target (<a href="https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature">Saarinen</a>).
   findings_url: https://ngcc.dev/reports/sign-19.html
