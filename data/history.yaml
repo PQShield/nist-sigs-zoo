@@ -5,11 +5,25 @@
   schemes: [HAETAE]
   programmes: [kpqc]
 
+- date: '2026-11-28'
+  added: '2026-12-09'
+  type: attack
+  description: "Lynxer code reads its sampled linear layers with the wrong row stride, so they lose rank; Lynxer-160 key recovery costs about 2^141.5, above the 128-bit target, and no attack below target is known for the 256- and 384-bit sets (<a href=\"https://eprint.iacr.org/2026/3050\">Wang, Cao, Wu, Li and Gao</a>; extended by <a href=\"https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415\">Saarinen</a>)."
+  schemes: [Lynxer]
+  programmes: [china-ngcc]
+
 - date: '2026-11-23'
   added: '2026-12-09'
   type: attack
   description: "Wang, Wang, Li, Teng and Pang (<a href=\"https://eprint.iacr.org/2026/2994\">ePrint 2026/2994</a>) cost the code-based NGCC candidates with maximal minors. Evaluated with the specifications' own formulas, BAG-Loong-128 recovery costs about 2^121 bit operations, BAG-Piglet-128 key recovery about 2^118, and BRA key recovery about 2^116, 2^167 and 2^322 for the 128-, 256- and 512-bit sets after transposing the ideal code (<a href=\"https://ngcc.dev/reports/kem-03.html#kem-03-6-the-specifications-maximal-minors-formula-gives-costs-below-all-four-targets\">Saarinen</a> replayed the costs). All are below target. The BRA team disputes the transposition."
   schemes: [BAG-Loong, BAG-Piglet, BRA]
+  programmes: [china-ngcc]
+
+- date: '2026-11-23'
+  added: '2026-12-09'
+  type: attack
+  description: "Phoenix-SM3: SM3 fixed points extend any signed message under its own signature, so a forgery from one of 2^64 signatures costs about 2^192 work, below the 256-, 384- and 512-bit targets (<a href=\"https://ngcc.dev/reports/sign-19.html#sign-19-8-sm3-fixed-points-extend-any-signed-message-under-its-own-signature\">Saarinen</a>)."
+  schemes: [Phoenix]
   programmes: [china-ngcc]
 
 - date: '2026-11-19'
@@ -24,6 +38,13 @@
   description: "RSA and ECDSA sizes now use raw encodings, as for the other schemes. RSA public keys are the modulus plus a 3-byte exponent (259/387/515 bytes for RSA-2048/3072/4096, previously DER). ECDSA signatures are fixed-width r || s (64/96/132 bytes for P-256/384/521, previously the maximum DER length). ECDSA public keys stay the uncompressed point."
   schemes: [RSA, ECDSA]
 
+- date: '2026-11-19'
+  added: '2026-12-09'
+  type: attack
+  description: "Rhyme-SM3 uses challenge weights of 23, 44, 77 and 87 instead of the specified 30, 58, 113 and 115, so forging a challenge from the public key costs about 2^108, 2^212, 2^308 and 2^425 trials, below each set's target (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/\">LK-PQC-Hunter</a>). Rhyme-SHAKE is not affected."
+  schemes: [Rhyme]
+  programmes: [china-ngcc]
+
 - date: '2026-11-18'
   added: '2026-11-18'
   type: update
@@ -35,6 +56,13 @@
   type: update
   description: "MAYO: the MAYO team released faster implementations in MAYO-C (<a href=\"https://github.com/PQCMayo/MAYO-C/pull/15\">pull request 15</a> by Ward Beullens, commit <a href=\"https://github.com/PQCMayo/MAYO-C/commit/eb67d6a\">eb67d6a</a>): a new AVX2 + GFNI backend, a rewritten AVX-512 + GFNI backend and faster AVX2 code. The specification, keys and signatures are unchanged. We build upstream's default backend for the CPU (AVX-512 + GFNI on our benchmark machine) and re-benchmarked the round-3 sets on AWS c8i.4xlarge: signing is 26 to 39% faster (MAYO-five 836,777 to 507,004 cycles) and verification 15 to 23% faster. Upstream's known-answer tests pass."
   schemes: [MAYO]
+
+- date: '2026-11-16'
+  added: '2026-12-09'
+  type: update
+  description: "BiT-512 reference and AVX2 code accepts several encodings of the hint bytes, so a valid signature can be rewritten into distinct valid ones (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/F4GNQLORBJWXMMKZWFGTLOT7GRTRKXYI/\">Jin</a>)."
+  schemes: [BiT]
+  programmes: [china-ngcc]
 
 - date: '2026-11-15'
   added: '2026-12-09'
@@ -48,6 +76,13 @@
   type: attack
   description: "QUBE-384 and QUBE-512: the optimised implementations expand keys and encryption randomness from 256-bit seeds, so key and shared-secret search costs about 2^256, below the 384- and 512-bit targets (<a href=\"https://ngcc.dev/reports/kem-33.html#kem-33-6-optimized-qube-384-and-512-expand-keys-and-encryption-randomness-from-256-bit-seeds\">Saarinen</a>)."
   schemes: [QUBE]
+  programmes: [china-ngcc]
+
+- date: '2026-11-15'
+  added: '2026-12-09'
+  type: update
+  description: "DARTS128 and DARTS256 code accepts noncanonical low-bit fields, so valid signatures can be rewritten into distinct valid ones (<a href=\"https://ngcc.dev/reports/sign-08.html#sign-08-6-low-bits-decoding-accepts-noncanonical-fields-giving-byte-distinct-valid-signatures\">Saarinen</a>)."
+  schemes: [DARTS]
   programmes: [china-ngcc]
 
 - date: '2026-11-14'
@@ -83,6 +118,13 @@
   description: "UVW KEM: Liping Wang (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/D2DTPPLQWKGE3QZQCTDEMXYPKPGHXH4A/\">PKC Forum</a>) applies the cubic-jet multiplicity method of Ghoshal, Ishai, Jain and Sun (<a href=\"https://eprint.iacr.org/2026/1630\">ePrint 2026/1630</a>) and Weis (<a href=\"https://eprint.iacr.org/2026/1984\">ePrint 2026/1984</a>) to shortened public codes, following the shortening approach of Couvreur, Lequesne and Tillich for RLCE. This distinguishes UVW public keys from random codes and refutes the (U+V, U+W) code-distinguishing assumption of the security proof. The post estimates key recovery at 2^53.68, 2^57.75 and 2^61.56 bit operations for UVW-KEM-128, -256 and -512, far below the 128-, 256- and 512-bit targets. Saarinen (<a href=\"https://ngcc.dev/reports/kem-38.html#kem-38-8-cubic-jet-syzygies-recover-uvws-secret-structure-from-the-public-key\">ngcc.dev</a>) recovers an equivalent decapsulation key of UVW-KEM-128 from the public key alone in under a minute on 28 cores and confirms the distinguisher on a UVW-KEM-256 key. Key recovery has not been run for UVW-KEM-256 or -512. Yongge Wang (<a href=\"https://eprint.iacr.org/2026/2710\">ePrint 2026/2710</a>) predicts the same weakness at every parameter set. All three sets are now flagged broken."
   programmes: [china-ngcc]
   schemes: [UVW KEM]
+
+- date: '2026-10-17'
+  added: '2026-12-09'
+  type: attack
+  description: "UVW signature: UVW-512 shows the same hidden pair distribution in its signatures as UVW-128 and UVW-256, whose keys the pairs recover. Recovery on UVW-512 was not attempted (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SDUWEI2UT7BAEIDNVKTSMJF3YYJXUDFQ/\">Feussner</a>, extended by <a href=\"https://ngcc.dev/reports/sign-32.html#sign-32-3-pair-correlated-signatures-recover-an-equivalent-uvw-128-or-uvw-256-signing-key\">Saarinen</a>)."
+  schemes: [UVW signature]
+  programmes: [china-ngcc]
 
 - date: '2026-10-16'
   added: '2026-11-10'
@@ -171,6 +213,20 @@
   added: '2026-11-10'
   type: update
   description: "Scheme data now records which standardisation programmes each scheme belongs to (NIST PQC, NIST on-ramp, KpqC, ISO), in preparation for tracking China's NGCC programme."
+- date: '2026-10-01'
+  added: '2026-12-09'
+  type: attack
+  description: "Rhyme: the specification's closed-form rejection bound is far too small. With a fixed sampling order, up to 40,000 chosen-message signatures recover the secret tail and give a forgery on Rhyme-SHAKE-128. The submitted signer uses a safe bound and is not affected (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3FOEXR4RO5COXIJ7RQZH2GSXCTAH7V3R/\">Feussner</a>)."
+  schemes: [Rhyme]
+  programmes: [china-ngcc]
+
+- date: '2026-09-29'
+  added: '2026-12-09'
+  type: update
+  description: "COMPASS-SIG-384 and -512 code replays XOF blocks, so every secret polynomial repeats a long stretch of itself; the reporters' estimate is 2^257 or more, so no practical key recovery is claimed (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/5GFCMSYVGVAEWZQAYUR6QFMGBFDYQ6MT/\">Liu and Xie</a>)."
+  schemes: [COMPASS-SIG]
+  programmes: [china-ngcc]
+
 - date: '2026-09-28'
   added: '2026-11-12'
   type: attack
@@ -195,11 +251,25 @@
   description: "SNOVA v3.1 (<a href=\"https://github.com/PQCLAB-SNOVA/SNOVA/blob/ebdd7e29f7cc2a4e5852304c8ea418c3416b1eda/Supporting_Documentation/SNOVA_v3.1.pdf\">specification</a>, September 2026; <a href=\"https://github.com/PQCLAB-SNOVA/SNOVA/commit/1c23d277fa\">code</a>) samples the vinegar variables by rejection sampling for odd q. This removes the bias that <a href=\"https://groups.google.com/a/list.nist.gov/d/msgid/pqc-forum/000001dd4a73%247e3c04e0%247ab40ea0%24%40beullens.com\">Beullens &amp; Hess</a> used to recover keys of the six odd-characteristic alternative sets of v3.0; those sets keep their broken flags under v3.0. Parameters and sizes are unchanged, and the q = 16 sets sample as before. We now build v3.1 (upstream commit <a href=\"https://github.com/PQCLAB-SNOVA/SNOVA/commit/ebdd7e29f7\">ebdd7e2</a>, which also fixes table initialisation in the reference <code>pk_expand()</code>) and benchmarked it on AWS c8i.4xlarge on 2026-11-12, the instance type of all other signature timings."
   schemes: [SNOVA]
 
+- date: '2026-09-25'
+  added: '2026-12-09'
+  type: milestone
+  description: "The Tins team confirmed Xie's attack, which recovers the signing witness from one signature, and withdrew Tins from the NGCC (<a href=\"https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AJF5VVYQAJTICBWFFS5DHIO4U2FZZOXT/\">Tins team</a>)."
+  schemes: [Tins]
+  programmes: [china-ngcc]
+
 - date: '2026-09-22'
   added: '2026-09-22'
   type: attack
   description: "Key-recovery attack on SNOVA's biased vinegar sampling (Beullens &amp; Hess, IBM Research, <a href=\"https://groups.google.com/a/list.nist.gov/d/msgid/pqc-forum/000001dd4a73%247e3c04e0%247ab40ea0%24%40beullens.com\">pqc-forum OFFICIAL COMMENT</a>, paper to appear on ePrint): the round-3 signer draws vinegar variables by reducing uniform byte strings modulo q^g, which is never uniform when q is odd, so every signature yields noisy linear equations in the secret transformation T. Key recovery becomes a q-ary LPN problem with a known full-support error distribution, solved with BKW reduction plus Fourier hypothesis testing. This affects only the <strong>six odd-characteristic alternative parameter sets</strong> of Table 6 in the round-3 spec &mdash; (27 4 19 4 6), (27 5 13 4 4), (39 5 11 4 6), (38 5 19 4 6), (40 5 19 5 6) and (47 6 19 4 6) &mdash; all of which fall far below their claimed 170&ndash;331 bits (2^90&ndash;2^130 operations from ~6&ndash;11k signatures). Four were broken end to end against the unmodified reference implementation: 9M, 16.5M, 9M and 180M signatures recovered in 22s, 34s, 22s and 16min respectively (<a href=\"https://github.com/WardBeullens/SNOVA_LPN_Attack\">proof of concept</a>). <strong>The recommended parameter sets shown here (SNOVA_{I,III,V}_{K,B,S}) use q = 16 and are unaffected</strong>, since 16^g divides 256^b exactly; no flags are changed for them. The fix is simple: sample the vinegar variables uniformly, e.g. by rejection sampling as QR-UOV does. The first version of the attack was found independently by an AI system (gpt-5.6-sol); the authors verified it, improved it and wrote it up."
   schemes: [SNOVA]
+
+- date: '2026-09-21'
+  added: '2026-12-09'
+  type: update
+  description: "SQIsign2D2: the stale-stack verdict also affects the Level 2 security and Level 3 efficiency and security sets. After an earlier verification the submitted verifier accepts an all-zero signature or a signature on another message (<a href=\"https://ngcc.dev/reports/sign-25.html#sign-25-1-verifier-verdict-is-decided-by-stale-stack-contents\">Saarinen</a>)."
+  schemes: [SQIsign2D2]
+  programmes: [china-ngcc]
 
 - date: '2026-09-04'
   added: '2026-11-10'

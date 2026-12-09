@@ -20,6 +20,7 @@ versions:
     verification_us: 16942.8
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS SM3 implementation from the submission package.
+    implementation: The code reads the sampled linear layers with the wrong row stride, which cuts their rank and allows key recovery in about 2^141.5 work, above the 128-bit target (<a href="https://eprint.iacr.org/2026/3050">Wang, Cao, Wu, Li and Gao</a>; extended by <a href="https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415">Saarinen</a>).
   - name: Lynxer-160f
     ngcc_level: 128
     pk: 40
@@ -30,6 +31,7 @@ versions:
     verification_us: 2377.6
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS SM3 implementation from the submission package.
+    implementation: The code reads the sampled linear layers with the wrong row stride, which cuts their rank and allows key recovery in about 2^141.5 work, above the 128-bit target (<a href="https://eprint.iacr.org/2026/3050">Wang, Cao, Wu, Li and Gao</a>; extended by <a href="https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415">Saarinen</a>).
   - name: Lynxer-256s
     ngcc_level: 256
     pk: 64
@@ -40,6 +42,7 @@ versions:
     verification_us: 45339.8
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS SM3 implementation from the submission package.
+    implementation: The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href="https://eprint.iacr.org/2026/3050">Wang, Cao, Wu, Li and Gao</a>; extended by <a href="https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415">Saarinen</a>).
     broken: A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/">Feussner</a>). One signature also allows key recovery below the target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/">Xiong and Wang</a>).
   - name: Lynxer-256f
     ngcc_level: 256
@@ -51,6 +54,7 @@ versions:
     verification_us: 5627.5
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS SM3 implementation from the submission package.
+    implementation: The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href="https://eprint.iacr.org/2026/3050">Wang, Cao, Wu, Li and Gao</a>; extended by <a href="https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415">Saarinen</a>).
     broken: A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/">Feussner</a>). One signature also allows key recovery below the target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/">Xiong and Wang</a>).
   - name: Lynxer-384s
     ngcc_level: 384
@@ -62,6 +66,7 @@ versions:
     verification_us: 143924.8
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS SM3 implementation from the submission package.
+    implementation: The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href="https://eprint.iacr.org/2026/3050">Wang, Cao, Wu, Li and Gao</a>; extended by <a href="https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415">Saarinen</a>).
     broken: A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/">Feussner</a>). One signature also allows key recovery below the target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/">Xiong and Wang</a>).
   - name: Lynxer-384f
     ngcc_level: 384
@@ -73,6 +78,7 @@ versions:
     verification_us: 18615.7
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS SM3 implementation from the submission package.
+    implementation: The code reads the sampled linear layers with the wrong row stride, which cuts their rank; no attack below this set's target is known from it (<a href="https://eprint.iacr.org/2026/3050">Wang, Cao, Wu, Li and Gao</a>; extended by <a href="https://ngcc.dev/reports/sign-14.html#sign-14-6-the-sampled-linear-layers-are-read-with-the-wrong-row-stride-which-puts-lynxer-160-key-recovery-at-about-21415">Saarinen</a>).
     broken: A degenerate witness lets anyone forge signatures from the public key at about the cost of honest signing (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/JMTZL5V7ROPXSFJQWRHIOKLORGI5AJSN/">Feussner</a>). One signature also allows key recovery below the target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/UG3RQWO5YK7WWMXM5KRTAE457PKIAI62/">Xiong and Wang</a>).
   - name: Lynxer-512s
     ngcc_level: 512

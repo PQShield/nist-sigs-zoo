@@ -20,6 +20,7 @@ versions:
     verification_us: 79.9
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+    implementation: The submitted code decodes noncanonical low-bit fields, so one valid signature can be rewritten into distinct valid ones (<a href="https://ngcc.dev/reports/sign-08.html#sign-08-6-low-bits-decoding-accepts-noncanonical-fields-giving-byte-distinct-valid-signatures">Saarinen</a>).
     broken: A restart in the signing procedure leaks an equivalent signing key after tens of millions of public signatures, enabling forgery (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/62AUZI56IWGEN34OQTD6Z2U6APFMRYWC/">Shi</a>).
   - name: DARTS256
     ngcc_level: 256
@@ -31,6 +32,7 @@ versions:
     verification_us: 204.3
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+    implementation: The submitted code decodes noncanonical low-bit fields, so one valid signature can be rewritten into distinct valid ones (<a href="https://ngcc.dev/reports/sign-08.html#sign-08-6-low-bits-decoding-accepts-noncanonical-fields-giving-byte-distinct-valid-signatures">Saarinen</a>).
   - name: DARTS512
     ngcc_level: 512
     pk: 4672

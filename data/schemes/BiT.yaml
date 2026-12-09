@@ -42,6 +42,7 @@ versions:
     verification_us: 903.8
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
+    implementation: The submitted code accepts several byte encodings of the same hint, so one valid signature can be rewritten into distinct valid ones (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/F4GNQLORBJWXMMKZWFGTLOT7GRTRKXYI/">Jin</a>).
     broken: The unsalted 512-bit message digest limits forgery resistance to about 2^256 work, below the 512-bit target (<a href="https://ngcc.dev/reports/sign-02.html#sign-02-1-a-512-bit-unsalted-message-representative-caps-forgery-security-at-256-bits">Saarinen</a>).
   - name: BiT-384
     ngcc_level: 384

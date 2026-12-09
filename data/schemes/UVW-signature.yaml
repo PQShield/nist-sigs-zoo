@@ -40,6 +40,7 @@ versions:
     pk: 95160012
     sig: 4956
     notes: 'Reference implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it; our build applies a small patch to the submitted code. Not benchmarked: a single run takes hours.'
+    warning: The specified pair sampler leaves hidden pairs in signatures, which recover the signing key for UVW-128 and UVW-256. The same pair pattern appears here, but key recovery is not shown (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/SDUWEI2UT7BAEIDNVKTSMJF3YYJXUDFQ/">Feussner</a>, extended by <a href="https://ngcc.dev/reports/sign-32.html#sign-32-3-pair-correlated-signatures-recover-an-equivalent-uvw-128-or-uvw-256-signing-key">Saarinen</a>).
     dnf: timeout
   findings_url: https://ngcc.dev/reports/sign-32.html
   implementation: The submitted verifier accepts every signature, valid or not (<a href="https://ngcc.dev/reports/sign-32.html#sign-32-1-every-signature-is-accepted">Saarinen</a>).

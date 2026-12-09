@@ -20,7 +20,7 @@ versions:
     verification_us: 119.6
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
-    implementation: In the SM3 build, messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>).
+    implementation: Messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>). Challenge weights below the specified ones allow forgery with about 2^108 trials, below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/">LK-PQC-Hunter</a>).
   - name: Rhyme-SM3-256
     ngcc_level: 256
     pk: 1824
@@ -31,7 +31,7 @@ versions:
     verification_us: 192.9
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
-    implementation: In the SM3 build, messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>).
+    implementation: Messages longer than the hash input limit all map to the same value, so one such signature verifies for any other long message (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>). Challenge weights below the specified ones allow forgery with about 2^212 trials, below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/">LK-PQC-Hunter</a>).
   - name: Rhyme-SM3-384
     ngcc_level: 384
     pk: 2720
@@ -42,7 +42,7 @@ versions:
     verification_us: 374.5
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
-    implementation: In the SM3 build long messages all map to the same value, and the key seed and message digest limit attacks to about 2^256 work, below this set's target (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>).
+    implementation: Long messages all map to one value (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>). The key seed and message digest limit attacks to about 2^256 work (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root">Saarinen</a>; <a href="https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits">Saarinen</a>). Too-small challenge weights allow forgery in about 2^308 trials; all fall below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/">LK-PQC-Hunter</a>).
   - name: Rhyme-SM3-512
     ngcc_level: 512
     pk: 3872
@@ -53,7 +53,7 @@ versions:
     verification_us: 406.1
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Optimised x86 implementation; uses the ICCS placeholder hash/XOF (pseudohash/pseudoXOF) from the submission package; any timings include it.
-    implementation: In the SM3 build long messages all map to the same value, and the key seed and message digest limit attacks to about 2^256 work, below this set's target (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>).
+    implementation: Long messages all map to one value (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-6-long-messages-share-an-all-zero-representative-in-rhyme-sm3">Saarinen</a>). The key seed and message digest limit attacks to about 2^256 work (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root">Saarinen</a>; <a href="https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits">Saarinen</a>). Too-small challenge weights allow forgery in about 2^425 trials; all fall below this set's target (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/AMCVNVCBAMYAOWTK23BPEA5Y45V4GRA2/">LK-PQC-Hunter</a>).
   - name: Rhyme-SHAKE-128
     ngcc_level: 128
     pk: 800
@@ -64,7 +64,7 @@ versions:
     verification_us: 49.2
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; our build applies a small patch to the submitted code.
-    warning: A signer that follows the specification's rejection bound leaks the secret tail after 40,000 signatures, enabling forgery. The submitted signer is not affected (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3FOEXR4RO5COXIJ7RQZH2GSXCTAH7V3R/">Feussner</a>).
+    broken: The specification's closed-form rejection bound is too small. With a fixed sampling order, chosen-message signatures leak the secret tail and allow forgery from at most 40,000 signatures. The submitted signer uses a safe bound and is not affected (<a href="https://list.niccs.org.cn/archives/list/pkcforum@list.niccs.org.cn/message/3FOEXR4RO5COXIJ7RQZH2GSXCTAH7V3R/">Feussner</a>).
   - name: Rhyme-SHAKE-256
     ngcc_level: 256
     pk: 1824
@@ -85,7 +85,7 @@ versions:
     verification_us: 240.1
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; our build applies a small patch to the submitted code.
-    implementation: The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root">Saarinen</a>).
+    implementation: The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root">Saarinen</a>; <a href="https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits">Saarinen</a>).
   - name: Rhyme-SHAKE-512
     ngcc_level: 512
     pk: 3872
@@ -96,5 +96,5 @@ versions:
     verification_us: 323.8
     bench_env: 2026-10-16-c8i.4xlarge
     notes: Reference implementation; our build applies a small patch to the submitted code.
-    implementation: The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root">Saarinen</a>).
+    implementation: The submitted code expands the key pair from a 256-bit seed and its message digest limits forgery to about 2^256 work, below this set's target (<a href="https://ngcc.dev/reports/sign-22.html#sign-22-2-the-implementation-expands-the-complete-key-pair-from-a-256-bit-root">Saarinen</a>; <a href="https://ngcc.dev/reports/sign-22.html#sign-22-1-the-implemented-message-representative-caps-forgery-security-at-256-bits">Saarinen</a>).
   findings_url: https://ngcc.dev/reports/sign-22.html
