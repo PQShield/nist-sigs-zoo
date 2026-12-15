@@ -37,7 +37,8 @@ SDITH_SOS   = $(addprefix schemes/sdith/build/, \
 SNOVA_SOS   = $(addprefix schemes/snova/build/, \
     snova_i_k.so   snova_i_b.so   snova_i_s.so   \
     snova_iii_k.so snova_iii_b.so snova_iii_s.so \
-    snova_v_k.so   snova_v_b.so   snova_v_s.so   \
+    snova_v_k.so   snova_v_b.so   snova_v_s.so)
+SNOVA_ALT_SOS = $(addprefix schemes/snova_alt/build/, \
     snova_27_3_16_4_7_5_84.so     snova_27_4_16_4_5_5_80.so   \
     snova_27_4_19_4_6_5_96.so     snova_27_5_13_4_4_5_80.so   \
     snova_50_17_16_2_2_17_68.so   snova_27_4_16_5_5_4_100.so  \
@@ -178,8 +179,8 @@ QRUOV_R2_SOS = $(addprefix schemes/qruov_r2/build/, \
     qruov3q31L10v890m100.so qruov3q7L10v1100m140.so qruov5q127L3v306m105.so \
     qruov5q31L3v324m114.so qruov5q31L10v1120m120.so qruov5q7L10v1490m190.so)
 
-ALL_SOS     = $(MLDSA_SOS) $(SLHDSA_SOS) $(FNDSA_SOS) $(FNDSA_FX_SOS) $(CLASSIC_SOS) $(HAWK_SOS) $(MAYO_SOS) $(FAEST_SOS) $(SDITH_SOS) $(SDITH2_SOS) $(SNOVA_SOS) $(UOV_SOS) $(QRUOV_SOS) $(MQOM_SOS) $(SQISIGN_SOS) $(AIMER_SOS) $(HAETAE_SOS) $(MIRATH_SOS) $(RYDE_SOS) $(PERK_SOS) $(CROSS_SOS) $(LESS_SOS) $(MAYO_R1_SOS) $(MAYO_R2_SOS) $(HAWK_R1_SOS) $(SDITH_R2_SOS) $(MQOM_R1_SOS) $(MQOM_R2_SOS) $(UOV_R1_SOS) $(UOV_R2_SOS) $(FAEST_R1_SOS) $(FAEST_R2_SOS) $(SNOVA_R1_SOS) $(SNOVA_R2_SOS) $(SNOVA_R3_SOS) $(SQISIGN_R1_SOS) $(SQISIGN_R2_SOS) $(QRUOV_R1_SOS) $(QRUOV_R2_SOS)
-SCHEME_DIRS = mldsa slhdsa fndsa fndsa_fx classic hawk mayo faest sdith sdith2 snova uov qruov mqom sqisign aimer haetae mirath ryde perk cross less mayo_r1 mayo_r2 hawk_r1 sdith_r2 mqom_r1 mqom_r2 uov_r1 uov_r2 faest_r1 faest_r2 snova_r1 snova_r2 snova_r3 sqisign_r1 sqisign_r2 qruov_r1 qruov_r2
+ALL_SOS     = $(MLDSA_SOS) $(SLHDSA_SOS) $(FNDSA_SOS) $(FNDSA_FX_SOS) $(CLASSIC_SOS) $(HAWK_SOS) $(MAYO_SOS) $(FAEST_SOS) $(SDITH_SOS) $(SDITH2_SOS) $(SNOVA_SOS) $(SNOVA_ALT_SOS) $(UOV_SOS) $(QRUOV_SOS) $(MQOM_SOS) $(SQISIGN_SOS) $(AIMER_SOS) $(HAETAE_SOS) $(MIRATH_SOS) $(RYDE_SOS) $(PERK_SOS) $(CROSS_SOS) $(LESS_SOS) $(MAYO_R1_SOS) $(MAYO_R2_SOS) $(HAWK_R1_SOS) $(SDITH_R2_SOS) $(MQOM_R1_SOS) $(MQOM_R2_SOS) $(UOV_R1_SOS) $(UOV_R2_SOS) $(FAEST_R1_SOS) $(FAEST_R2_SOS) $(SNOVA_R1_SOS) $(SNOVA_R2_SOS) $(SNOVA_R3_SOS) $(SQISIGN_R1_SOS) $(SQISIGN_R2_SOS) $(QRUOV_R1_SOS) $(QRUOV_R2_SOS)
+SCHEME_DIRS = mldsa slhdsa fndsa fndsa_fx classic hawk mayo faest sdith sdith2 snova snova_alt uov qruov mqom sqisign aimer haetae mirath ryde perk cross less mayo_r1 mayo_r2 hawk_r1 sdith_r2 mqom_r1 mqom_r2 uov_r1 uov_r2 faest_r1 faest_r2 snova_r1 snova_r2 snova_r3 sqisign_r1 sqisign_r2 qruov_r1 qruov_r2
 STAMPS      = $(addprefix schemes/, $(addsuffix /.stamp, $(SCHEME_DIRS)))
 
 # China NGCC round-1 candidates: one generic ICCS-API shim, data-driven from
@@ -205,6 +206,7 @@ schemes/sdith/.stamp:   schemes/sdith/Makefile \
     schemes/sdith/shim_hypercube_template.c schemes/sdith/params_hypercube.tsv \
     schemes/sdith/shim_threshold_template.c schemes/sdith/params_threshold.tsv
 schemes/snova/.stamp:   schemes/snova/Makefile schemes/snova/shim_template.c schemes/snova/params.tsv
+schemes/snova_alt/.stamp: schemes/snova_alt/Makefile schemes/snova_alt/shim_template.c schemes/snova_alt/params.tsv
 schemes/uov/.stamp:     schemes/uov/Makefile   schemes/uov/shim_template.c   schemes/uov/params.tsv
 schemes/qruov/.stamp:   schemes/qruov/Makefile schemes/qruov/shim_template.c schemes/qruov/params.tsv
 schemes/mqom/.stamp:    schemes/mqom/Makefile  schemes/mqom/shim_template.c  schemes/mqom/params.tsv
@@ -258,6 +260,7 @@ $(FAEST_SOS):   schemes/faest/.stamp
 $(SDITH_SOS):   schemes/sdith/.stamp
 $(SDITH2_SOS):  schemes/sdith2/.stamp
 $(SNOVA_SOS):   schemes/snova/.stamp
+$(SNOVA_ALT_SOS): schemes/snova_alt/.stamp
 $(UOV_SOS):     schemes/uov/.stamp
 $(QRUOV_SOS):   schemes/qruov/.stamp
 $(MQOM_SOS):    schemes/mqom/.stamp

@@ -52,7 +52,8 @@ bench/
     ├── mayo/             # PQCMayo/MAYO-C
     ├── faest/            # faest-sign/faest-ref
     ├── sdith/            # sdith/sdith
-    ├── snova/            # PQCLAB-SNOVA/SNOVA
+    ├── snova/            # PQCLAB-SNOVA/SNOVA v3.1 bad3360, recommended sets (GFNI/AVX2/OPT, as upstream picks)
+    ├── snova_alt/        # same repo at ebdd7e2: the Table 6 alternative sets, which the new optimised code refuses
     ├── uov/              # pqov/pqov
     ├── qruov/            # qruov/round3 (IMPL=avx2, PRG=aes; six q=127 parameter sets)
     ├── mqom/             # mqom/mqom-v3
@@ -393,7 +394,7 @@ one machine. Eliminated schemes keep their reported numbers; no versioned row ta
   says which, and why. Same flag policy, same "fastest backend the submitters shipped" rule.
 - A post-round update of a round-3 scheme (a new version without a `nist-onramp` entry) moves
   `schemes/<x>/` to the new code, and the submitted round-3 code moves to `schemes/<x>_r3/` with
-  versioned rows, so the round-3 view keeps our timings of the submission (SNOVA: `snova/` = v3.1,
+  versioned rows, so the round-3 view keeps our timings of the submission (SNOVA: `snova/` + `snova_alt/` = v3.1,
   `snova_r3/` = v3.0; `test_benchmark_coverage.py` rule 2 requires both).
 - Row names insert the round after the scheme prefix (`MAYO-R2-one`, `QR-UOV-R1-I-(7,740,100,10)`);
   they must be unique across all dirs (`test_bench_importers.py`).
