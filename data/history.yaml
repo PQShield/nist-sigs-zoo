@@ -1,3 +1,9 @@
+- date: '2026-12-15'
+  added: '2026-12-15'
+  type: update
+  description: "Re-benchmarked SNOVA on AWS c8i.4xlarge with the new upstream code (bad3360, GFNI build). The nine recommended sets sign 4.1 to 8.2 times faster (SNOVA_V_S 1169 to 139 &micro;s, SNOVA_I_B 210 to 37 &micro;s) and verify 2.4 to 3.2 times faster (SNOVA_V_K 261 to 79 &micro;s). The alternative sets, still built from the previous code, are unchanged within noise."
+  schemes: [SNOVA]
+
 - date: '2026-12-13'
   added: '2026-12-15'
   type: update
