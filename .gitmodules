@@ -128,3 +128,6 @@
 [submodule "bench/schemes/snova_r3/ref"]
 	path = bench/schemes/snova_r3/ref
 	url = https://github.com/PQCLAB-SNOVA/SNOVA.git
+[submodule "bench/schemes/snova_alt/ref"]
+	path = bench/schemes/snova_alt/ref
+	url = https://github.com/PQCLAB-SNOVA/SNOVA.git

@@ -96,7 +96,7 @@ BENCH_TO_YAML: dict[str, Target | list[Target]] = {
     "SDitH-Threshold-L3-P251": ("SDitH.yaml", "gf251-L3-thr"),
     "SDitH-Threshold-L5-GF256": ("SDitH.yaml", "gf256-L5-thr"),
     "SDitH-Threshold-L5-P251": ("SDitH.yaml", "gf251-L5-thr"),
-    # SNOVA v3.0 (round 3) — bench output name matches YAML parameterset name
+    # SNOVA v3.1 recommended sets, bench/schemes/snova — bench output name matches YAML parameterset name
     "SNOVA_I_K": ("SNOVA.yaml", "SNOVA_I_K"),
     "SNOVA_I_B": ("SNOVA.yaml", "SNOVA_I_B"),
     "SNOVA_I_S": ("SNOVA.yaml", "SNOVA_I_S"),
@@ -106,7 +106,7 @@ BENCH_TO_YAML: dict[str, Target | list[Target]] = {
     "SNOVA_V_K": ("SNOVA.yaml", "SNOVA_V_K"),
     "SNOVA_V_B": ("SNOVA.yaml", "SNOVA_V_B"),
     "SNOVA_V_S": ("SNOVA.yaml", "SNOVA_V_S"),
-    # SNOVA v3.0 alternative parameter sets (spec Table 6); odd-q sets use the reference implementation
+    # SNOVA v3.1 alternative parameter sets (spec Table 6), bench/schemes/snova_alt; odd-q sets use the reference implementation
     "SNOVA (27 3 16 4 7 5 84)": ("SNOVA.yaml", "SNOVA (27 3 16 4 7 5 84)"),
     "SNOVA (27 4 16 4 5 5 80)": ("SNOVA.yaml", "SNOVA (27 4 16 4 5 5 80)"),
     "SNOVA (27 4 19 4 6 5 96)": ("SNOVA.yaml", "SNOVA (27 4 19 4 6 5 96)"),
